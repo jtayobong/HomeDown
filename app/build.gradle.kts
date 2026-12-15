@@ -3,6 +3,15 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Release builds get their version from the git tag (-PappVersion=1.2.3, see docs/RELEASING.md).
+val appVersion = providers.gradleProperty("appVersion").orNull
+val appVersionCode = appVersion?.let { version ->
+    val parts = Regex("""(\d+)\.(\d{1,2})\.(\d{1,2})""").matchEntire(version)
+        ?: error("appVersion must look like 1.2.3, with at most two digits after each dot: $version")
+    val (major, minor, patch) = parts.destructured
+    major.toInt() * 10_000 + minor.toInt() * 100 + patch.toInt()
+}
+
 android {
     namespace = "io.github.jtayobong.homedown"
     compileSdk {
@@ -14,8 +23,8 @@ android {
         minSdk = 36
         // Compile against 37, but only opt into behaviour we can test on One UI 8 (API 36).
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = appVersionCode ?: 1
+        versionName = appVersion ?: "dev"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
