@@ -55,6 +55,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.statusButton.keepTextReadable()
 
         binding.rowAccess.setOnClickListener { openSetup() }
         binding.rowAccessibilitySettings.setOnClickListener { openAccessibilitySettings() }

@@ -23,6 +23,7 @@ class SetupActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySetupBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        listOf(binding.continueButton, binding.settingsButton).forEach { it.keepTextReadable() }
 
         binding.continueButton.setOnClickListener { viewModel.acceptDisclosure() }
         binding.settingsButton.setOnClickListener { openAccessibilitySettings() }
