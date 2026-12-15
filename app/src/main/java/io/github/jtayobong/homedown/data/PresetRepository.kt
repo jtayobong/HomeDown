@@ -29,8 +29,13 @@ class PresetRepository(private val dataStore: DataStore<Preferences>) {
         .distinctUntilChanged()
 
     /** Adds [preset], or replaces the saved preset with the same id. */
-    suspend fun save(preset: Preset) {
-        dataStore.edit { it[key(preset.id)] = json.encodeToString(Preset.serializer(), preset) }
+    suspend fun save(preset: Preset) = saveAll(listOf(preset))
+
+    /** Saves all of [presets], or none if it fails. */
+    suspend fun saveAll(presets: List<Preset>) {
+        dataStore.edit { preferences ->
+            presets.forEach { preferences[key(it.id)] = json.encodeToString(Preset.serializer(), it) }
+        }
     }
 
     suspend fun delete(id: String) {

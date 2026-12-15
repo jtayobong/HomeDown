@@ -269,3 +269,26 @@ whether values were already changed.
   that is rare there.
 - The overlay uses the accessibility service's own window type, so it needs no "display over other apps"
   permission.
+
+---
+
+## D-011 — Importing and exporting presets
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.**
+- Presets are exported to a versioned XML file (`PresetXml`), either all saved presets or one at a time.
+  Built-in presets aren't exported, since every install has them.
+- Values are the raw whole numbers from D-006, and names are the enum constant names.
+- Importing only adds. Presets already saved are skipped, and a name that is taken gets a number.
+- An invalid preset is skipped and counted, and the rest of the file is still imported.
+- Files are opened and saved with Android's file picker, so no storage permission is needed.
+
+**Why.**
+- Files come from other people, so each preset goes through the same checks as the app's own values.
+  Files with a DOCTYPE or over 1 MB are refused.
+
+**Consequences.**
+- The enum constant names are now also a public file format. `PresetXmlTest` pins it.
+- A change that older versions would misread needs a higher file version. Older apps then ask the user
+  to update.

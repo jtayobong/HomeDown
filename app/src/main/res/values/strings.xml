@@ -70,6 +70,35 @@
     <string name="stop">Stop</string>
     <string name="storage_failed">Couldn\'t read or change your saved presets.</string>
 
+    <!-- Import and export -->
+    <string name="import_title">Import presets</string>
+    <string name="import_summary">Add presets from an XML file</string>
+    <string name="export_title">Export presets</string>
+    <string name="export_summary">Save all your presets to an XML file</string>
+    <string name="export">Export</string>
+    <string name="export_file_name">HomeDown presets</string>
+    <string name="export_failed">Couldn\'t save the file. Try another location.</string>
+    <string name="import_failed">Couldn\'t import the file.</string>
+    <string name="import_not_presets">This isn\'t a HomeDown preset file.</string>
+    <string name="import_newer">This file was made by a newer version of HomeDown. Update the app, then try again.</string>
+    <string name="import_empty">This file has no presets in it.</string>
+    <plurals name="exported">
+        <item quantity="one">%d preset exported</item>
+        <item quantity="other">%d presets exported</item>
+    </plurals>
+    <plurals name="imported">
+        <item quantity="one">%d preset added.</item>
+        <item quantity="other">%d presets added.</item>
+    </plurals>
+    <plurals name="import_already_saved">
+        <item quantity="one">%d was skipped because you already have it.</item>
+        <item quantity="other">%d were skipped because you already have them.</item>
+    </plurals>
+    <plurals name="import_unreadable">
+        <item quantity="one">%d was skipped because its values aren\'t valid.</item>
+        <item quantity="other">%d were skipped because their values aren\'t valid.</item>
+    </plurals>
+
     <!-- Applying a preset -->
     <string name="apply_title">Apply \"%1$s\"?</string>
     <string name="apply_message">HomeDown will open Home Up and change its settings for you. This usually takes less than 30 seconds.\n\nTouches are blocked meanwhile. To stop, tap Cancel at the top of the screen.</string>
