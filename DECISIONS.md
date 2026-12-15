@@ -147,3 +147,46 @@ App open's Simple speed dial (`speedometerView`) is left out for now.
 - Applying every curve means 10 screens and up to 20 drags, which may exceed the 20-second flow
   timeout in CLAUDE.md. Skip curves that already match, then time it before changing the limit.
 - Turning on Home gesture tuning switches off Home gesture vibration. The app must tell the user.
+
+---
+
+## D-006 — How presets are saved
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.** Each user preset is one JSON entry in a Preferences DataStore file, written with
+`kotlinx.serialization`. Slider values are stored as Home Up's raw values and curve points in
+hundredths, so everything is a whole number. Built-in presets live in code (`BuiltInPreset`) and are
+never saved.
+
+**Why.**
+- One entry per preset means an unreadable one can't take the others down. It is hidden, but kept on
+  disk.
+- Whole numbers match Home Up's 0.01 steps and compare exactly, which automation needs in order to
+  skip values that are already set.
+
+**Consequences.**
+- Enum constant names, property names and `@SerialName` values in `data/Tuning.kt` are the saved
+  format. After the first release, renaming one or adding a required slider needs a migration. Tests
+  in `PresetRepositoryTest` pin the format.
+- Slider values in the two "starting point" presets came from one phone and aren't confirmed One UI
+  defaults.
+
+---
+
+## D-007 — Keep Google libraries and network permissions out
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Context.** HomeDown must work fully offline. `oneui-design` includes a QR scanner built on ML Kit,
+which added `INTERNET`, `ACCESS_NETWORK_STATE` and Google's data-upload service to our APK, although
+our own manifest asked for none of them.
+
+**Decision.** Exclude the `com.google.mlkit`, `com.google.android.gms`,
+`com.google.android.datatransport` and `com.google.firebase` groups in `app/build.gradle.kts`, and
+remove both network permissions in `AndroidManifest.xml` with `tools:node="remove"`.
+
+**Consequences.**
+- The manifest rule strips these two permissions even if a future library asks for them.
+- `oneui-design`'s QR scanner can't be used: it would crash without ML Kit.
+- After adding or updating a library, check the merged manifest for new permissions and services.

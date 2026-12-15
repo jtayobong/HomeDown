@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -60,11 +61,22 @@ configurations.implementation {
     exclude("androidx.slidingpanelayout", "slidingpanelayout")
     exclude("androidx.swiperefreshlayout", "swiperefreshlayout")
     exclude("com.google.android.material", "material")
+
+    // oneui-design's QR scanner pulls in ML Kit, which adds INTERNET and a Google upload service.
+    // HomeDown is offline and has no scanner (DECISIONS.md D-007).
+    exclude(group = "com.google.mlkit")
+    exclude(group = "com.google.android.gms")
+    exclude(group = "com.google.android.datatransport")
+    exclude(group = "com.google.firebase")
 }
 
 dependencies {
     implementation(libs.bundles.sesl)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }

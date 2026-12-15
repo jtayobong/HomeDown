@@ -4,4 +4,5 @@ plugins {
     // Only raises the Kotlin version used by AGP 9's built-in Kotlin support.
     // Never apply this plugin in a module (AGP 9 rejects it).
     alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
 }
