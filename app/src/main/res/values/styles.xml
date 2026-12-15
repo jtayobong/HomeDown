@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="HomeDown.Card" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:layout_marginBottom">16dp</item>
+        <item name="android:background">@color/oui_des_background_color</item>
+    </style>
+
+    <!-- For cards that hold text rather than list rows, which bring their own padding. -->
+    <style name="HomeDown.Card.Text">
+        <item name="android:paddingHorizontal">?android:attr/listPreferredItemPaddingStart</item>
+        <item name="android:paddingVertical">20dp</item>
+    </style>
+
+    <style name="HomeDown.CardTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceListItem</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <style name="HomeDown.CardBody" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+    </style>
+
+    <style name="HomeDown.PrimaryButton" parent="OneUI.ButtonStyleColored">
+        <!-- The parent sets colorButtonNormal, which only works in a theme. -->
+        <item name="backgroundTint">@color/oui_des_enabled_disabled_primary_color_selector</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+    </style>
+
+    <style name="HomeDown.SecondaryButton" parent="Widget.AppCompat.Light.Button">
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+    </style>
+</resources>

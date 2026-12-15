@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- packageNames keeps the service blind to every app except Home Up.
+<!-- packageNames limits events to Home Up. The driver also ignores every other app's windows.
      flagIncludeNotImportantViews exposes the section containers that tell repeated ids apart. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityEventTypes="typeWindowStateChanged"
@@ -9,4 +9,5 @@
     android:canRetrieveWindowContent="true"
     android:description="@string/accessibility_service_description"
     android:packageNames="com.samsung.android.app.homestar"
+    android:settingsActivity="io.github.jtayobong.homedown.ui.MainActivity"
     android:summary="@string/accessibility_service_summary" />
