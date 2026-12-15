@@ -130,7 +130,7 @@ sliders with a "set value" action, interpolator curves edited by dragging two po
 speed dial.
 
 **Decision.** Presets cover:
-- Home gesture: the four ready-made styles, the Simple slider and Advanced tuning.
+- Home gesture: the four ready-made styles (removed in D-013), the Simple slider and Advanced tuning.
 - App open: Advanced tuning.
 - In Advanced tuning: all 22 sliders, the Scale / Vertical move choice and all 10 interpolator curves.
 
@@ -169,8 +169,7 @@ never saved.
 - Enum constant names, property names and `@SerialName` values in `data/Tuning.kt` are the saved
   format. After the first release, renaming one or adding a required slider needs a migration. Tests
   in `PresetRepositoryTest` pin the format.
-- Slider values in the two "starting point" presets came from one phone and aren't confirmed One UI
-  defaults.
+- The slider values in the two built-in presets were later confirmed as One UI's defaults (D-013).
 
 ---
 
@@ -233,7 +232,7 @@ takes an estimated 25 to 30 seconds.
 - Every value, including a curve's two points, is edited with a number slider and single-step buttons.
   A curve also has a preview of its shape, which can't be dragged.
 - Section and slider names follow Home Up's own.
-- Built-in presets can't be changed. Those with values can be copied; the four styles have none.
+- Built-in presets can't be changed. They can be copied.
 - Moving Icon alpha's start past its end (or the reverse) moves the other one along.
 
 **Why.**
@@ -316,3 +315,22 @@ whether values were already changed.
 **Consequences.**
 - Minor and patch can't go above 99.
 - The pinned actions need updating by hand.
+
+---
+
+## D-013 — Built-in presets are One UI's defaults only
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.**
+- The only built-in presets are **Default Home Gesture** and **Default App Open**.
+- Classic, Elegance, Dynamic and Sweet are removed, along with the code that applied them.
+
+**Why.**
+- The four styles have no values to tune, and choosing one in Home Up takes a single tap.
+- Default presets give people a way back after trying others. Their values match what Home Up shows after
+  pressing Reset on both Advanced tuning screens (One UI 9, Home Up 18.0.00.42).
+
+**Consequences.**
+- No saved or exported preset is affected: the app never let anyone copy or export a style.
+- The defaults may differ on other One UI or Home Up versions.

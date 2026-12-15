@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PresetXmlTest {
-    private val appOpen = BuiltInPreset.APP_OPEN_STARTING_POINT.tuning as AppOpenTuning.Advanced
+    private val appOpen = BuiltInPreset.DEFAULT_APP_OPEN.tuning as AppOpenTuning.Advanced
 
     private fun read(xml: String) = PresetXml.read(xml) as PresetXml.Result.Presets
     private fun file(content: String, version: String = "1") =

@@ -37,7 +37,6 @@ class TuningApplier(
         openTuning(tuning)
         onState(AutomationState.SelectingTuningMode)
         when (tuning) {
-            is HomeGestureTuning.Style -> select(OneUiTargets.styleButton(tuning.style))
             is HomeGestureTuning.Simple -> {
                 select(OneUiTargets.SIMPLE_MODE)
                 applyAll(listOf { setSlider(OneUiTargets.SIMPLE_SLIDER, tuning.speed) })

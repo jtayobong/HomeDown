@@ -53,7 +53,6 @@ object PresetXml {
 
     private fun StringBuilder.writeTuning(tuning: Tuning) {
         when (tuning) {
-            is HomeGestureTuning.Style -> append("    <home-gesture-style style=\"${tuning.style.name}\" />\n")
             is HomeGestureTuning.Simple -> append("    <home-gesture-simple speed=\"${tuning.speed}\" />\n")
             is HomeGestureTuning.Advanced ->
                 writeAdvanced("home-gesture-advanced", tuning.sliders, tuning.homeMotion, tuning.curves)
@@ -84,7 +83,6 @@ object PresetXml {
     private fun readTuning(preset: Element): Tuning {
         val tuning = requireNotNull(preset.children().singleOrNull()) { "a preset needs exactly one tuning" }
         return when (tuning.tagName) {
-            "home-gesture-style" -> HomeGestureTuning.Style(HomeGestureStyle.valueOf(tuning.getAttribute("style")))
             "home-gesture-simple" -> HomeGestureTuning.Simple(tuning.int("speed"))
             "home-gesture-advanced" -> HomeGestureTuning.Advanced(
                 tuning.readSliders(HomeGestureSlider::valueOf),

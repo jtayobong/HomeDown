@@ -30,22 +30,16 @@ import kotlin.math.abs
 class AutomationControllerTest {
     private val compatible: Compatibility = Compatibility.Compatible(OneUiVersion(90_000), HomeUpInfo("18", 18, true))
     private val homeUp = FakeHomeUp()
-    private val homeGesture = BuiltInPreset.HOME_GESTURE_STARTING_POINT.tuning as HomeGestureTuning.Advanced
-    private val appOpen = BuiltInPreset.APP_OPEN_STARTING_POINT.tuning as AppOpenTuning.Advanced
+    private val homeGesture = BuiltInPreset.DEFAULT_HOME_GESTURE.tuning as HomeGestureTuning.Advanced
+    private val appOpen = BuiltInPreset.DEFAULT_APP_OPEN.tuning as AppOpenTuning.Advanced
 
     // Applying
 
     @Test
-    fun `applies a ready-made style`() = runTest {
-        assertEquals(AutomationState.Completed(homeVibrationTurnedOff = true), apply(BuiltInPreset.DYNAMIC.tuning))
-        assertTrue(homeUp.homeGesture.on)
-        assertEquals(OneUiTargets.id("preset_3_radio_button"), homeUp.homeGesture.mode)
-        assertTrue(homeUp.returnedToApp)
-    }
-
-    @Test
     fun `applies the simple slider`() = runTest {
-        assertCompleted(apply(HomeGestureTuning.Simple(73)))
+        assertEquals(AutomationState.Completed(homeVibrationTurnedOff = true), apply(HomeGestureTuning.Simple(73)))
+        assertTrue(homeUp.homeGesture.on)
+        assertTrue(homeUp.returnedToApp)
         assertEquals(OneUiTargets.SIMPLE_MODE, homeUp.homeGesture.mode)
         assertEquals(73, homeUp.homeGesture.valueOf(OneUiTargets.SIMPLE_SLIDER))
     }
@@ -114,7 +108,7 @@ class AutomationControllerTest {
     @Test
     fun `reports vibration only when it turned tuning on`() = runTest {
         homeUp.homeGesture.on = true
-        assertEquals(AutomationState.Completed(homeVibrationTurnedOff = false), apply(BuiltInPreset.SWEET.tuning))
+        assertEquals(AutomationState.Completed(homeVibrationTurnedOff = false), apply(HomeGestureTuning.Simple(10)))
         assertTrue(homeUp.vibrationOn)
     }
 
@@ -284,7 +278,7 @@ class AutomationControllerTest {
         val controller = controller().apply { attach(homeUp) }
         controller.start(appOpen)
         advanceTimeBy(1_000)
-        controller.start(BuiltInPreset.SWEET.tuning)
+        controller.start(HomeGestureTuning.Simple(10))
         advanceUntilIdle()
         assertCompleted(controller.state.value)
         assertEquals(appOpen, homeUp.savedAppOpen())

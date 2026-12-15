@@ -17,8 +17,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class EditorStateTest {
-    private val homeGesture = BuiltInPreset.HOME_GESTURE_STARTING_POINT.tuning as HomeGestureTuning.Advanced
-    private val appOpen = BuiltInPreset.APP_OPEN_STARTING_POINT.tuning as AppOpenTuning.Advanced
+    private val homeGesture = BuiltInPreset.DEFAULT_HOME_GESTURE.tuning as HomeGestureTuning.Advanced
+    private val appOpen = BuiltInPreset.DEFAULT_APP_OPEN.tuning as AppOpenTuning.Advanced
 
     @Test
     fun `opening and saving a preset unchanged keeps it identical`() {

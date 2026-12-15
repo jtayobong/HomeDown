@@ -1,13 +1,9 @@
 <resources>
     <string name="app_name">HomeDown</string>
 
-    <!-- Built-in presets. The first four are the names of Home Up's own styles. -->
-    <string name="preset_classic">Classic</string>
-    <string name="preset_elegance">Elegance</string>
-    <string name="preset_dynamic">Dynamic</string>
-    <string name="preset_sweet">Sweet</string>
-    <string name="preset_home_gesture_starting_point">Home gesture starting point</string>
-    <string name="preset_app_open_starting_point">App open starting point</string>
+    <!-- Built-in presets. -->
+    <string name="preset_default_home_gesture">Default Home Gesture</string>
+    <string name="preset_default_app_open">Default App Open</string>
 
     <!-- Shown in the phone's Accessibility settings. -->
     <string name="accessibility_service_summary">Applies your animation presets in Home Up</string>
@@ -54,7 +50,6 @@
     <string name="home_gesture">Home gesture</string>
     <string name="app_open">App open</string>
     <string name="create_preset">Create preset</string>
-    <string name="summary_style">Home Up style</string>
     <string name="summary_simple">Simple, speed %1$d</string>
     <!-- %1$s is the preset's type, e.g. "Advanced" -->
     <string name="summary_built_in">Built-in · %1$s</string>

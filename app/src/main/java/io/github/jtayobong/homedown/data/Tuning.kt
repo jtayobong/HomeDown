@@ -14,11 +14,6 @@ sealed interface Tuning
 
 @Serializable
 sealed interface HomeGestureTuning : Tuning {
-    /** One of Home Up's ready-made styles. */
-    @Serializable
-    @SerialName("home_gesture_style")
-    data class Style(val style: HomeGestureStyle) : HomeGestureTuning
-
     /** Home Up's single slider, from 0 (Emotionally) to 100 (Fast). */
     @Serializable
     @SerialName("home_gesture_simple")
@@ -64,8 +59,6 @@ sealed interface AppOpenTuning : Tuning {
         }
     }
 }
-
-enum class HomeGestureStyle { CLASSIC, ELEGANCE, DYNAMIC, SWEET }
 
 enum class HomeGestureSlider(val range: IntRange) {
     ICON_MOVE_DAMPING_X(50..100),

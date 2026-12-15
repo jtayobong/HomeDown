@@ -6,8 +6,8 @@ import org.junit.Test
 
 class TuningTest {
     private val homeGesture =
-        BuiltInPreset.HOME_GESTURE_STARTING_POINT.tuning as HomeGestureTuning.Advanced
-    private val appOpen = BuiltInPreset.APP_OPEN_STARTING_POINT.tuning as AppOpenTuning.Advanced
+        BuiltInPreset.DEFAULT_HOME_GESTURE.tuning as HomeGestureTuning.Advanced
+    private val appOpen = BuiltInPreset.DEFAULT_APP_OPEN.tuning as AppOpenTuning.Advanced
 
     @Test
     fun `sliders accept their limits and reject values beyond them`() {

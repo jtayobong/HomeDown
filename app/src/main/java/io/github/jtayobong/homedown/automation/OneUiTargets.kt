@@ -4,7 +4,6 @@ import io.github.jtayobong.homedown.data.AppOpenCurve
 import io.github.jtayobong.homedown.data.AppOpenSlider
 import io.github.jtayobong.homedown.data.HomeGestureCurve
 import io.github.jtayobong.homedown.data.HomeGestureSlider
-import io.github.jtayobong.homedown.data.HomeGestureStyle
 import io.github.jtayobong.homedown.data.HomeMotion
 
 /** Single home for every Home Up identifier the app depends on. See docs/HOME_UP_MAP.md. */
@@ -44,13 +43,6 @@ object OneUiTargets {
     // Curve editor.
     val CURVE_TEXT = id("cubic_bezier_text")
     val CURVE_PAD = id("cubic_bezier_control_view")
-
-    fun styleButton(style: HomeGestureStyle): String = when (style) {
-        HomeGestureStyle.CLASSIC -> id("preset_1_radio_button")
-        HomeGestureStyle.ELEGANCE -> id("preset_2_radio_button")
-        HomeGestureStyle.DYNAMIC -> id("preset_3_radio_button")
-        HomeGestureStyle.SWEET -> id("preset_4_radio_button")
-    }
 
     fun slider(slider: HomeGestureSlider): SliderTarget = when (slider) {
         HomeGestureSlider.ICON_MOVE_DAMPING_X -> sliderIn("icon_move", "icon_move_damping_x_seek_bar")
