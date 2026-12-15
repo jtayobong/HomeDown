@@ -7,6 +7,7 @@
     app:title="@string/app_name">
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
@@ -19,7 +20,31 @@
             android:paddingHorizontal="10dp"
             android:paddingBottom="24dp">
 
-            <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card.Text">
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+                android:id="@+id/run_card"
+                style="@style/HomeDown.Card.Text">
+
+                <TextView
+                    android:id="@+id/run_title"
+                    style="@style/HomeDown.CardTitle" />
+                <TextView
+                    android:id="@+id/run_message"
+                    style="@style/HomeDown.CardBody" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/run_stop"
+                    style="@style/HomeDown.SecondaryButton"
+                    android:text="@string/stop" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/run_ok"
+                    style="@style/HomeDown.SecondaryButton"
+                    android:text="@string/ok" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+                android:id="@+id/status_card"
+                style="@style/HomeDown.Card.Text">
 
                 <TextView
                     android:id="@+id/status_title"
@@ -32,6 +57,22 @@
                     android:id="@+id/status_button"
                     style="@style/HomeDown.PrimaryButton" />
             </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+            <TextView
+                style="@style/HomeDown.SectionTitle"
+                android:text="@string/home_gesture" />
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+                android:id="@+id/home_gesture_card"
+                style="@style/HomeDown.Card" />
+
+            <TextView
+                style="@style/HomeDown.SectionTitle"
+                android:text="@string/app_open" />
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+                android:id="@+id/app_open_card"
+                style="@style/HomeDown.Card" />
 
             <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card">
 

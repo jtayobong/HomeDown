@@ -2,22 +2,41 @@ package io.github.jtayobong.homedown.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.LinearLayout
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.annotation.StringRes
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.text.buildSpannedString
+import androidx.core.text.color
+import androidx.core.view.isNotEmpty
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import dev.oneuiproject.oneui.widget.CardItemView
 import io.github.jtayobong.homedown.R
+import io.github.jtayobong.homedown.automation.AutomationState
 import io.github.jtayobong.homedown.automation.OneUiTargets
 import io.github.jtayobong.homedown.compat.Compatibility
+import io.github.jtayobong.homedown.data.AppOpenTuning
+import io.github.jtayobong.homedown.data.BuiltInPreset
+import io.github.jtayobong.homedown.data.HomeGestureTuning
+import io.github.jtayobong.homedown.data.Preset
+import io.github.jtayobong.homedown.data.Tuning
 import io.github.jtayobong.homedown.databinding.ActivityMainBinding
+import io.github.jtayobong.homedown.ui.editor.EditorActivity
+import io.github.jtayobong.homedown.ui.editor.EditorState
+import io.github.jtayobong.homedown.ui.editor.TuningKind
+import io.github.jtayobong.homedown.ui.editor.kind
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private val viewModel: SetupViewModel by viewModels { SetupViewModel.Factory }
+    private val presetsViewModel: PresetsViewModel by viewModels { PresetsViewModel.Factory }
     private lateinit var binding: ActivityMainBinding
+    private var dialog: AlertDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,9 +45,21 @@ class MainActivity : AppCompatActivity() {
 
         binding.rowAccess.setOnClickListener { openSetup() }
         binding.rowAccessibilitySettings.setOnClickListener { openAccessibilitySettings() }
+        binding.runOk.setOnClickListener { presetsViewModel.dismissResult() }
+        binding.runStop.setOnClickListener { presetsViewModel.stopRun() }
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.status.collect(::show) }
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.status.collect(::show) }
+                launch { presetsViewModel.presets.collect(::showPresets) }
+                launch { presetsViewModel.run.collect(::showRun) }
+                launch { presetsViewModel.storageFailed.collect { if (it) showStorageFailure() } }
+            }
         }
+    }
+
+    override fun onDestroy() {
+        dialog?.dismiss()
+        super.onDestroy()
     }
 
     override fun onResume() {
@@ -37,7 +68,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun show(status: SetupStatus) {
-        val card = status.toCard()
+        binding.statusCard.isVisible = status != SetupStatus.Ready
+        // Pointless when the phone can't run HomeDown, and the status card leads there otherwise.
+        binding.rowAccessibilitySettings.isVisible = status == SetupStatus.Ready
+        val card = status.toCard() ?: return
         binding.statusTitle.setText(card.title)
         binding.statusMessage.setText(card.message)
         binding.statusButton.isVisible = card.action != null
@@ -45,8 +79,116 @@ class MainActivity : AppCompatActivity() {
             binding.statusButton.setText(action.label)
             binding.statusButton.setOnClickListener { action.run() }
         }
-        // Pointless when the phone can't run HomeDown, and the status card already leads there.
-        binding.rowAccessibilitySettings.isVisible = status == SetupStatus.Ready
+    }
+
+    private fun showRun(state: AutomationState) {
+        val message = state.toMessage(this, presetsViewModel.runName)
+        binding.runCard.isVisible = message != null
+        if (message == null) return
+        binding.runTitle.text = message.title
+        binding.runMessage.text = message.message
+        binding.runStop.isVisible = state is AutomationState.Running
+        binding.runOk.isVisible = state !is AutomationState.Running
+    }
+
+    private fun showStorageFailure() {
+        Toast.makeText(this, R.string.storage_failed, Toast.LENGTH_LONG).show()
+        presetsViewModel.storageFailureShown()
+    }
+
+    /** A row in the list. [id] is null for presets that ship with the app. */
+    private class PresetRow(val name: String, val tuning: Tuning, val id: String?)
+
+    private fun showPresets(saved: List<Preset>) {
+        val rows = BuiltInPreset.entries.map { PresetRow(getString(it.nameRes), it.tuning, id = null) } +
+            saved.map { PresetRow(it.name, it.tuning, it.id) }
+        val (homeGesture, appOpen) = rows.partition { it.tuning.kind == TuningKind.HOME_GESTURE }
+        fill(binding.homeGestureCard, TuningKind.HOME_GESTURE, homeGesture)
+        fill(binding.appOpenCard, TuningKind.APP_OPEN, appOpen)
+    }
+
+    private fun fill(card: LinearLayout, kind: TuningKind, rows: List<PresetRow>) {
+        card.removeAllViews()
+        rows.forEach { row -> card.addRow(row.name, row.summary()) { showActions(row) } }
+        val accent = getColor(dev.oneuiproject.oneui.design.R.color.oui_des_enabled_disabled_primary_color_selector)
+        val create = buildSpannedString { color(accent) { append(getString(R.string.create_preset)) } }
+        card.addRow(create, summary = null) { EditorActivity.open(this, EditorState.new(kind, name = "")) }
+    }
+
+    private fun LinearLayout.addRow(title: CharSequence, summary: String?, onClick: () -> Unit) {
+        val row = CardItemView(context)
+        row.title = title
+        row.summary = summary
+        row.showTopDivider = isNotEmpty()
+        row.setOnClickListener { onClick() }
+        addView(row, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+    }
+
+    private fun PresetRow.summary(): String {
+        val type = when (tuning) {
+            is HomeGestureTuning.Style -> getString(R.string.summary_style)
+            is HomeGestureTuning.Simple -> getString(R.string.summary_simple, tuning.speed)
+            is HomeGestureTuning.Advanced, is AppOpenTuning.Advanced -> getString(R.string.mode_advanced)
+        }
+        return if (id == null) getString(R.string.summary_built_in, type) else type
+    }
+
+    private fun showActions(row: PresetRow) {
+        val actions = buildList {
+            add(Action(R.string.apply) { confirmApply(row) })
+            if (row.id != null) {
+                add(Action(R.string.edit) {
+                    EditorActivity.open(this@MainActivity, EditorState.from(row.tuning, row.name, row.id))
+                })
+            }
+            // Home Up's styles have no values to change.
+            if (row.tuning !is HomeGestureTuning.Style) add(Action(R.string.make_copy) { copy(row) })
+            if (row.id != null) add(Action(R.string.delete) { confirmDelete(row.id, row.name) })
+        }
+        show(
+            AlertDialog.Builder(this)
+                .setTitle(row.name)
+                .setItems(actions.map { getString(it.label) }.toTypedArray()) { _, index -> actions[index].run() },
+        )
+    }
+
+    private fun copy(row: PresetRow) =
+        EditorActivity.open(this, EditorState.from(row.tuning, getString(R.string.copy_name, row.name)))
+
+    private fun confirmApply(row: PresetRow) {
+        when (viewModel.status.value) {
+            SetupStatus.Ready -> Unit
+            SetupStatus.ServiceOff -> return openSetup()
+            // The status card says what to do.
+            else -> return binding.scroll.smoothScrollTo(0, 0)
+        }
+        val message = buildString {
+            append(getString(R.string.apply_message))
+            if (row.tuning.kind == TuningKind.HOME_GESTURE) append("\n\n").append(getString(R.string.apply_vibration))
+        }
+        show(
+            AlertDialog.Builder(this)
+                .setTitle(getString(R.string.apply_title, row.name))
+                .setMessage(message)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.apply) { _, _ ->
+                    // Progress and the result are shown at the top.
+                    binding.scroll.scrollTo(0, 0)
+                    presetsViewModel.apply(row.name, row.tuning)
+                },
+        )
+    }
+
+    private fun confirmDelete(id: String, name: String) = show(
+        AlertDialog.Builder(this)
+            .setMessage(getString(R.string.delete_message, name))
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.delete) { _, _ -> presetsViewModel.delete(id) },
+    )
+
+    private fun show(builder: AlertDialog.Builder) {
+        dialog?.dismiss()
+        dialog = builder.show()
     }
 
     private fun openSetup() = startActivity(Intent(this, SetupActivity::class.java))
@@ -55,8 +197,8 @@ class MainActivity : AppCompatActivity() {
 
     private class Action(@StringRes val label: Int, val run: () -> Unit)
 
-    private fun SetupStatus.toCard(): StatusCard = when (this) {
-        SetupStatus.Ready -> StatusCard(R.string.status_ready_title, R.string.status_ready_message)
+    private fun SetupStatus.toCard(): StatusCard? = when (this) {
+        SetupStatus.Ready -> null
         SetupStatus.ServiceOff -> StatusCard(
             R.string.status_off_title,
             R.string.status_off_message,
