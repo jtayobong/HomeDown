@@ -55,6 +55,8 @@ see "App was denied access". To allow it:
 Install the new version over the old one. Your presets are kept. Uninstalling HomeDown deletes them, so
 export them first.
 
+If HomeDown says it isn't running after an update, turn its service off and on again in Accessibility settings.
+
 ## Apply a preset
 
 1. **Note your current Home Up settings first.** HomeDown can't read them into a preset or undo a change.

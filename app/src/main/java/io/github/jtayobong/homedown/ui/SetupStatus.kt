@@ -7,7 +7,10 @@ sealed interface SetupStatus {
     data class Unsupported(val reason: Compatibility.Incompatible) : SetupStatus
     data object ServiceOff : SetupStatus
 
-    /** Turned on in Settings, but Android hasn't started it. Normally this lasts a moment. */
+    /**
+     * Turned on in Settings, but Android hasn't started it. Normally this lasts a moment, but an app
+     * update can leave it stuck.
+     */
     data object ServiceStarting : SetupStatus
     data object Ready : SetupStatus
 }
