@@ -4,12 +4,12 @@
 **HomeDown** is an Android utility app for Samsung devices running **One UI 8+ (Android 16 / API 36+)**. It uses an Android `AccessibilityService` to automate Samsung's **Home Up** Good Lock module (`com.samsung.android.app.homestar`) and apply saved presets for **Home gesture animation tuning** and **App open animation tuning**.
 
 ## Tech Stack & Environment
-- **Language:** Kotlin (100%) via AGP 9's built-in Kotlin support — do **not** apply the `org.jetbrains.kotlin.android` plugin
+- **Language:** Kotlin (100%) via AGP 9's built-in Kotlin support — do **not** apply the `org.jetbrains.kotlin.android` plugin in a module (the root build declares it `apply false` only to pin Kotlin 2.4.10, required by `oneui-design`)
 - **Package / applicationId:** `io.github.jtayobong.homedown` (debug builds: `io.github.jtayobong.homedown.debug`)
 - **UI Framework:** Native Samsung One UI look & feel via **SESL8** (Samsung Extended Support Library) + `io.github.tribalfs:oneui-design` (`@style/OneUITheme` with `meta_998_sesl_app` dynamic palette), ViewBinding, and SESL Preferences/Widgets (`ToolbarLayout`, `SeslSeekBar`, `SeslRecyclerView`)
 - **Architecture & Async:** MVVM with Kotlin Coroutines, `StateFlow`, and lightweight manual dependency injection (`AppContainer`)
 - **Optional Privilege Helper:** **Shizuku** (`dev.rikka.shizuku`) to grant `WRITE_SECURE_SETTINGS` and toggle `HomeDownAccessibilityService` in one tap without manual Settings navigation
-- **Target / Min SDK:** `minSdk = 36` (Android 16 / One UI 8), `targetSdk = 36`, `compileSdk = 37` (raise `targetSdk` only once a One UI 9 device is available to test on; the `OldTargetApi` lint warning is expected)
+- **Target / Min SDK:** `minSdk = 36` (Android 16 / One UI 8), `targetSdk = 36`, `compileSdk = 37.1` (required by SESL8; raise `targetSdk` only once a One UI 9 device is available to test on; the `OldTargetApi` lint warning is expected)
 - **SESL dependencies:** hosted on GitHub Packages; builds need `gpr.user` / `gpr.key` (token with `read:packages`) in `~/.gradle/gradle.properties`, or `GITHUB_ACTOR` / `GITHUB_TOKEN` in CI. Never commit credentials. See `DECISIONS.md` for the rationale behind these choices.
 - **Build & Distribution:** Gradle with Kotlin DSL (`build.gradle.kts`), Version Catalog (`libs.versions.toml`), distributed via **GitHub Releases** (unsigned debug builds locally; release APKs signed automatically in CI via GitHub Actions repository secrets so updates preserve signature continuity)
 

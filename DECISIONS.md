@@ -31,7 +31,7 @@ first draft of CLAUDE.md referred to `com.homedown`.
 
 ---
 
-## D-002 — SDK levels: `compileSdk = 37`, `targetSdk = 36`, `minSdk = 36`
+## D-002 — SDK levels: `compileSdk = 37.1`, `targetSdk = 36`, `minSdk = 36`
 
 **Date:** 2026-12-15 · **Status:** Accepted
 
@@ -48,6 +48,8 @@ first draft of CLAUDE.md referred to `com.homedown`.
 - Google Play's minimum target level doesn't apply, since we distribute through GitHub Releases.
 
 **Consequences.**
+- `compileSdk` is `release(37) { minorApiLevel = 1 }` (API 37.1). The SESL8 libraries and
+  `oneui-design` require it. This doesn't change runtime behaviour; `targetSdk` stays 36.
 - Lint reports `OldTargetApi`. This is expected and left visible on purpose as a reminder.
 - **Revisit when** a One UI 9 (Android 17) device is available to test on.
 
@@ -78,6 +80,16 @@ entry so the app follows the device's color palette.
   `preference`, `material` and others are excluded in `app/build.gradle.kts` (list taken from the
   sesl-androidx README) to avoid duplicate classes. New dependencies that pull these in transitively
   are handled by that exclude block. If a duplicate-class error appears, extend it.
+- **Duplicate `androidx.picker` namespace.** `picker-basic`, `picker-app` and `picker-color`
+  (pulled in by `oneui-design`) all declare the namespace `androidx.picker`, which AGP 9 rejects.
+  `gradle.properties` sets `android.uniquePackageNames=false` to allow it. Remove that line once
+  upstream gives them unique namespaces.
+- **Don't declare `sesl.androidx.fragment` directly.** Gradle resolves it to the version
+  `oneui-design` needs anyway (`1.9.0+1.0.5-sesl8+rev1`), even when a newer one is declared. We
+  don't use fragments directly, so we leave the version to `oneui-design`.
+- **`keep.xml` for the palette file.** `res/xml/meta_998_sesl_app.xml` is referenced only by name
+  from the manifest, so `res/raw/keep.xml` stops lint flagging it and stops the release resource
+  shrinker from removing it.
 - **Version lockstep.** All `sesl.*` artifacts must be the same SESL generation (`-sesl8`) as the
   `oneui-design` variant (`+oneui8`). Bump them together. One UI 9 / SESL9 support in
   `oneui-design` was "coming soon" as of 2026-12-15.
@@ -95,6 +107,10 @@ palette doesn't apply on debug builds, consider a debug-only copy of that file i
 
 **Context.** The project uses Android Gradle Plugin 9.5, which compiles Kotlin on its own.
 
-**Decision.** Don't apply `org.jetbrains.kotlin.android` (AGP 9 conflicts with it). Use Java 17 for
+**Decision.** Don't apply `org.jetbrains.kotlin.android` in a module (AGP 9 conflicts with it).
+The root `build.gradle.kts` does declare it with `apply false` at version `2.4.10`. That only raises
+the Kotlin version used by AGP's built-in support: AGP 9.5.3 defaults to Kotlin 2.2, which can't
+read `oneui-design` (compiled with Kotlin 2.4). Keep the Kotlin version at or above whatever
+`oneui-design` is compiled with. Use Java 17 for
 `sourceCompatibility` / `targetCompatibility`, and enable ViewBinding (`buildFeatures.viewBinding`),
 as CLAUDE.md specifies.
