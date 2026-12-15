@@ -6,16 +6,12 @@ import io.github.jtayobong.homedown.R
 /**
  * Presets that ship with the app. They can't be edited or deleted.
  *
- * The curves in the two starting points are the One UI defaults that Home Up states itself. Their
- * slider values were read from one phone (docs/HOME_UP_MAP.md) and are not confirmed defaults.
+ * Their values are One UI's defaults: what Home Up shows after pressing Reset on its Advanced tuning
+ * screens (docs/HOME_UP_MAP.md).
  */
 enum class BuiltInPreset(@param:StringRes val nameRes: Int, val tuning: Tuning) {
-    CLASSIC(R.string.preset_classic, HomeGestureTuning.Style(HomeGestureStyle.CLASSIC)),
-    ELEGANCE(R.string.preset_elegance, HomeGestureTuning.Style(HomeGestureStyle.ELEGANCE)),
-    DYNAMIC(R.string.preset_dynamic, HomeGestureTuning.Style(HomeGestureStyle.DYNAMIC)),
-    SWEET(R.string.preset_sweet, HomeGestureTuning.Style(HomeGestureStyle.SWEET)),
-    HOME_GESTURE_STARTING_POINT(
-        R.string.preset_home_gesture_starting_point,
+    DEFAULT_HOME_GESTURE(
+        R.string.preset_default_home_gesture,
         HomeGestureTuning.Advanced(
             sliders = mapOf(
                 HomeGestureSlider.ICON_MOVE_DAMPING_X to 82,
@@ -39,8 +35,8 @@ enum class BuiltInPreset(@param:StringRes val nameRes: Int, val tuning: Tuning) 
             ),
         ),
     ),
-    APP_OPEN_STARTING_POINT(
-        R.string.preset_app_open_starting_point,
+    DEFAULT_APP_OPEN(
+        R.string.preset_default_app_open,
         AppOpenTuning.Advanced(
             sliders = mapOf(
                 AppOpenSlider.WINDOW_POSITION_DURATION to 65,

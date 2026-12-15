@@ -93,7 +93,7 @@ data class EditorState(
 
         fun edit(preset: Preset) = from(preset.tuning, preset.name, preset.id)
 
-        fun new(kind: TuningKind, name: String) = from(startingPoint(kind), name)
+        fun new(kind: TuningKind, name: String) = from(defaults(kind), name)
 
         /** Starts a new preset with the values of [tuning]. Values it doesn't have get defaults. */
         fun from(tuning: Tuning, name: String, id: String = UUID.randomUUID().toString()): EditorState {
@@ -108,23 +108,22 @@ data class EditorState(
                 scale = DEFAULT_SCALE,
                 verticalMove = DEFAULT_VERTICAL_MOVE,
                 curves = emptyMap(),
-            ).withDetails(startingPoint(tuning.kind))
+            ).withDetails(defaults(tuning.kind))
             return when (tuning) {
-                is HomeGestureTuning.Style -> base
                 is HomeGestureTuning.Simple -> base.copy(simple = true, speed = tuning.speed)
                 is HomeGestureTuning.Advanced, is AppOpenTuning.Advanced -> base.withDetails(tuning)
             }
         }
 
-        private fun startingPoint(kind: TuningKind) = when (kind) {
-            TuningKind.HOME_GESTURE -> BuiltInPreset.HOME_GESTURE_STARTING_POINT
-            TuningKind.APP_OPEN -> BuiltInPreset.APP_OPEN_STARTING_POINT
+        private fun defaults(kind: TuningKind) = when (kind) {
+            TuningKind.HOME_GESTURE -> BuiltInPreset.DEFAULT_HOME_GESTURE
+            TuningKind.APP_OPEN -> BuiltInPreset.DEFAULT_APP_OPEN
         }.tuning
 
         private fun EditorState.withDetails(tuning: Tuning): EditorState = when (tuning) {
             is HomeGestureTuning.Advanced -> withDetails(tuning.sliders, tuning.homeMotion, tuning.curves)
             is AppOpenTuning.Advanced -> withDetails(tuning.sliders, tuning.homeMotion, tuning.curves)
-            is HomeGestureTuning.Style, is HomeGestureTuning.Simple -> this
+            is HomeGestureTuning.Simple -> this
         }
 
         private fun EditorState.withDetails(

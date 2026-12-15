@@ -11,8 +11,9 @@ in one go, usually in less than 30 seconds.
 
 ## What it can do
 
-- **Home gesture animation tuning:** Classic, Elegance, Dynamic, Sweet, Simple tuning and Advanced tuning.
+- **Home gesture animation tuning:** Simple tuning and Advanced tuning.
 - **App open animation tuning:** Advanced tuning.
+- Go back to One UI's defaults with **Default Home Gesture** and **Default App Open**.
 - Create and edit your own presets, including the interpolator curves.
 - Export presets to an XML file and import ones that others share.
 
@@ -76,6 +77,8 @@ limited:
 ## Known limits
 
 - App open's **Simple tuning** speed dial and **Blur animation tuning** aren't supported.
+- Home Up's ready-made Home gesture styles (Classic, Elegance, Dynamic and Sweet) aren't included. Pick them in
+  Home Up itself.
 - An update to Home Up can change its screens and stop HomeDown from working until it's updated too.
 
 ## Build it yourself

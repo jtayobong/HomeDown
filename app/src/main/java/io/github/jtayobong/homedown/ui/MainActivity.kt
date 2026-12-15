@@ -169,7 +169,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun PresetRow.summary(): String {
         val type = when (tuning) {
-            is HomeGestureTuning.Style -> getString(R.string.summary_style)
             is HomeGestureTuning.Simple -> getString(R.string.summary_simple, tuning.speed)
             is HomeGestureTuning.Advanced, is AppOpenTuning.Advanced -> getString(R.string.mode_advanced)
         }
@@ -184,8 +183,7 @@ class MainActivity : AppCompatActivity() {
                     EditorActivity.open(this@MainActivity, EditorState.from(row.tuning, row.name, row.id))
                 })
             }
-            // Home Up's styles have no values to change.
-            if (row.tuning !is HomeGestureTuning.Style) add(Action(R.string.make_copy) { copy(row) })
+            add(Action(R.string.make_copy) { copy(row) })
             if (row.id != null) add(Action(R.string.export) { pickExport(row.id, row.name) })
             if (row.id != null) add(Action(R.string.delete) { confirmDelete(row.id, row.name) })
         }

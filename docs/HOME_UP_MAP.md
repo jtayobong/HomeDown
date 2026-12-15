@@ -35,11 +35,12 @@ selected.
 ## Detailed sliders
 
 All are `SeekBar`s with `RangeInfo` and `ACTION_SET_PROGRESS`. "Raw" is the `RangeInfo` value; Home Up
-displays raw / 100 unless noted. "Seen" is the value on the test phone, not a confirmed default.
+displays raw / 100 unless noted. "Default" is the value after pressing
+`reset_button`, read on One UI 9 with Home Up 18.0.00.42.
 
 ### Home gesture
 
-| Section | Slider ID | Raw range | Seen |
+| Section | Slider ID | Raw range | Default |
 |---|---|---|---|
 | `icon_move` | `icon_move_damping_x_seek_bar` | 50–100 | 82 |
 | `icon_move` | `icon_move_damping_y_seek_bar` | 50–100 | 82 |
@@ -59,7 +60,7 @@ Interpolators: `icon_scale`, `window_alpha`, `wallpaper`, `home`.
 
 ### App open
 
-| Section | Slider ID | Raw range | Seen |
+| Section | Slider ID | Raw range | Default |
 |---|---|---|---|
 | `window_position` | `seek_bar` (duration) | 0–200 | 65 |
 | `window_alpha` | `seek_bar` (duration) | 1–200 | 25 |
