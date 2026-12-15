@@ -20,7 +20,10 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.math.roundToInt
 
-class AccessibilityHomeUpDriver(private val service: AccessibilityService) : HomeUpDriver {
+class AccessibilityHomeUpDriver(
+    private val service: AccessibilityService,
+    private val overlay: ApplyOverlay,
+) : HomeUpDriver {
     override val density: Float get() = service.resources.displayMetrics.density
 
     @Volatile
@@ -66,6 +69,10 @@ class AccessibilityHomeUpDriver(private val service: AccessibilityService) : Hom
         val gesture = GestureDescription.Builder()
             .addStroke(GestureDescription.StrokeDescription(line, 0, durationMs))
             .build()
+        return overlay.letThrough { dispatch(gesture) }
+    }
+
+    private suspend fun dispatch(gesture: GestureDescription): Boolean {
         ownTouchUntil = Long.MAX_VALUE
         try {
             return suspendCancellableCoroutine { continuation ->

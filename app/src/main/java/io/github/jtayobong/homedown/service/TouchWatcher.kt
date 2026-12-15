@@ -9,7 +9,8 @@ import android.view.View
 import android.view.WindowManager
 
 /**
- * Reports when the screen is touched during a run, so the user can always take over. It adds an
+ * Reports when the screen is touched during a run, so the user can always take over, even in the
+ * moments when [ApplyOverlay] lets touches through. It adds an
  * invisible 1 px window that the system tells about touches elsewhere, without their position and
  * without blocking them. Use from the main thread.
  */

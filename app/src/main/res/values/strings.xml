@@ -72,11 +72,12 @@
 
     <!-- Applying a preset -->
     <string name="apply_title">Apply \"%1$s\"?</string>
-    <string name="apply_message">HomeDown will open Home Up and change its settings for you. This usually takes less than 30 seconds.\n\nDon\'t touch the screen until you\'re back in HomeDown. Touching it stops the process.</string>
+    <string name="apply_message">HomeDown will open Home Up and change its settings for you. This usually takes less than 30 seconds.\n\nWait until you\'re back in HomeDown. Tapping the screen stops the process.</string>
     <string name="apply_vibration">Turning on Home gesture tuning makes Home Up turn off Home gesture vibration.</string>
     <string name="run_running_title">Applying \"%1$s\"</string>
-    <string name="run_running_message">Opening Home Up. Don\'t touch the screen.</string>
-    <string name="run_running_progress">Values set: %1$d of %2$d. Don\'t touch the screen.</string>
+    <string name="run_running_message">Opening Home Up</string>
+    <string name="run_running_progress">Values set: %1$d of %2$d</string>
+    <string name="overlay_stop">Tap anywhere to stop</string>
     <string name="run_done_title">\"%1$s\" applied</string>
     <string name="run_done_message">Home Up now uses this preset.</string>
     <string name="run_done_vibration">Home Up now uses this preset.\n\nHome Up also turned off Home gesture vibration, as it does whenever Home gesture tuning is turned on. You can find it in Home Up\'s Gesture settings.</string>

@@ -244,3 +244,25 @@ takes an estimated 25 to 30 seconds.
 **Consequences.**
 - The editor works on a draft (`EditorState`) that keeps the values of unselected modes. Saving keeps
   only the selected mode, so the other mode's values are gone when the preset is opened again.
+
+---
+
+## D-010 — Overlay while a preset is applied
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.** A see-through overlay covers the whole screen during a run. It shows the preset's name and
+progress, and a tap anywhere stops the run. It catches taps, except while HomeDown makes its own gesture.
+
+**Why.**
+- If it always let touches through, a tap meant to stop the run would also press whatever Home Up has
+  there, such as Reset.
+- If it never did, HomeDown's own taps and drags couldn't reach Home Up.
+
+**Consequences.**
+- The system applies the switch a moment later, so each gesture waits 60 ms first. A gesture that the
+  overlay catches anyway is repeated. Without that, a slider could look set but not be saved.
+- The 1 px touch detector from D-008 stays, for touches during HomeDown's own gestures and outside the
+  overlay.
+- It uses the accessibility service's own window type, so it needs no "display over other apps"
+  permission.
