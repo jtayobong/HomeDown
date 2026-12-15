@@ -1,6 +1,5 @@
 package io.github.jtayobong.homedown.ui
 
-import androidx.lifecycle.SavedStateHandle
 import io.github.jtayobong.homedown.automation.AutomationController
 import io.github.jtayobong.homedown.automation.AutomationState
 import io.github.jtayobong.homedown.automation.FailureReason
@@ -28,7 +27,6 @@ import java.io.IOException
 class PresetsViewModelTest {
     private val preset = Preset("Mine", HomeGestureTuning.Simple(50))
     private val stored = MutableStateFlow(listOf(preset))
-    private val savedState = SavedStateHandle()
     private val controller =
         AutomationController(CoroutineScope(UnconfinedTestDispatcher())) { Compatibility.NotSamsung }
 
@@ -41,7 +39,7 @@ class PresetsViewModelTest {
     private fun viewModel(
         presets: Flow<List<Preset>> = stored,
         delete: suspend (String) -> Unit = { id -> stored.value = stored.value.filterNot { it.id == id } },
-    ) = PresetsViewModel(presets, delete, controller, savedState)
+    ) = PresetsViewModel(presets, delete, controller)
 
     @Test
     fun `deleting removes the preset from the list`() {
@@ -64,9 +62,10 @@ class PresetsViewModelTest {
     }
 
     @Test
-    fun `a result keeps its preset's name after recreation, until dismissed`() {
+    fun `a screen opened after the run still shows its result and preset name`() {
         viewModel().apply(preset.name, preset.tuning)
 
+        // Returning from Home Up can create a new screen, without the old one's saved state.
         val recreated = viewModel()
         assertEquals("Mine", recreated.runName)
         assertEquals(

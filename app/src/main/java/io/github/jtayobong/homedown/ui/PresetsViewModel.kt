@@ -1,9 +1,7 @@
 package io.github.jtayobong.homedown.ui
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -27,7 +25,6 @@ class PresetsViewModel(
     presets: Flow<List<Preset>>,
     private val deletePreset: suspend (String) -> Unit,
     private val controller: AutomationController,
-    private val savedState: SavedStateHandle,
 ) : ViewModel() {
     private val _storageFailed = MutableStateFlow(false)
 
@@ -41,13 +38,9 @@ class PresetsViewModel(
     val run: StateFlow<AutomationState> = controller.state
 
     /** Name of the preset the current or last run is about. */
-    val runName: String get() = savedState[KEY_RUN_NAME] ?: ""
+    val runName: String get() = controller.presetName
 
-    fun apply(name: String, tuning: Tuning) {
-        if (run.value is AutomationState.Running) return
-        savedState[KEY_RUN_NAME] = name
-        controller.start(tuning)
-    }
+    fun apply(name: String, tuning: Tuning) = controller.start(tuning, name)
 
     fun stopRun() = controller.stop()
 
@@ -69,8 +62,6 @@ class PresetsViewModel(
     }
 
     companion object {
-        private const val KEY_RUN_NAME = "run_name"
-
         val Factory = viewModelFactory {
             initializer {
                 val container = (this[APPLICATION_KEY] as HomeDownApp).container
@@ -78,7 +69,6 @@ class PresetsViewModel(
                     presets = container.presetRepository.presets,
                     deletePreset = container.presetRepository::delete,
                     controller = container.automationController,
-                    savedState = createSavedStateHandle(),
                 )
             }
         }

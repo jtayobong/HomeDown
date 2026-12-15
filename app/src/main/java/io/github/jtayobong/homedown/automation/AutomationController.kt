@@ -24,6 +24,11 @@ class AutomationController(
     /** Whether the accessibility service is running. */
     val connected: StateFlow<Boolean> = _connected.asStateFlow()
 
+    /** Name of the preset that [state] is about. Kept here so that it lasts as long as the result. */
+    @Volatile
+    var presetName: String = ""
+        private set
+
     private val lock = Any()
     private var driver: HomeUpDriver? = null
     private var job: Job? = null
@@ -45,8 +50,9 @@ class AutomationController(
     }
 
     /** Does nothing while another run is in progress. */
-    fun start(tuning: Tuning): Unit = synchronized(lock) {
+    fun start(tuning: Tuning, presetName: String = ""): Unit = synchronized(lock) {
         if (job?.isCompleted == false) return
+        this.presetName = presetName
         val blocker = (checkCompatibility() as? Compatibility.Incompatible)?.let(FailureReason::Incompatible)
         val driver = driver
         if (blocker != null || driver == null) {
