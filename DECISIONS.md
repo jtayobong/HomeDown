@@ -171,3 +171,22 @@ never saved.
   in `PresetRepositoryTest` pin the format.
 - Slider values in the two "starting point" presets came from one phone and aren't confirmed One UI
   defaults.
+
+---
+
+## D-007 — Keep Google libraries and network permissions out
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Context.** HomeDown must work fully offline. `oneui-design` includes a QR scanner built on ML Kit,
+which added `INTERNET`, `ACCESS_NETWORK_STATE` and Google's data-upload service to our APK, although
+our own manifest asked for none of them.
+
+**Decision.** Exclude the `com.google.mlkit`, `com.google.android.gms`,
+`com.google.android.datatransport` and `com.google.firebase` groups in `app/build.gradle.kts`, and
+remove both network permissions in `AndroidManifest.xml` with `tools:node="remove"`.
+
+**Consequences.**
+- The manifest rule strips these two permissions even if a future library asks for them.
+- `oneui-design`'s QR scanner can't be used: it would crash without ML Kit.
+- After adding or updating a library, check the merged manifest for new permissions and services.

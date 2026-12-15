@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- HomeDown is fully offline: strip these even if a library asks for them. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+
     <!-- Package visibility for the Home Up check (see automation/OneUiTargets.kt). -->
     <queries>
         <package android:name="com.samsung.android.app.homestar" />
