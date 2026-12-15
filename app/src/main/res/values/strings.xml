@@ -17,8 +17,8 @@
     <string name="status_off_title">Finish setting up</string>
     <string name="status_off_message">To apply presets for you, HomeDown needs its accessibility service turned on.</string>
     <string name="status_off_action">Set up</string>
-    <string name="status_starting_title">Starting</string>
-    <string name="status_starting_message">The accessibility service is turned on but hasn\'t started yet. If this message stays, turn the service off and on again.</string>
+    <string name="status_starting_title">HomeDown isn\'t running yet</string>
+    <string name="status_starting_message">Its accessibility service is turned on, but Android hasn\'t started it. This can happen after an update. If this message stays, turn HomeDown off and on again in Accessibility settings.</string>
     <string name="status_unsupported_title">This phone isn\'t supported</string>
     <string name="status_not_samsung_message">HomeDown only works on Samsung phones, because it uses Samsung\'s Home Up app.</string>
     <string name="status_old_one_ui_message">HomeDown needs One UI 8 or later.</string>
