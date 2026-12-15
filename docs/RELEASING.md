@@ -22,17 +22,17 @@ Run these in a normal PowerShell window, so the password is never saved in a scr
 2. Back up `homedown-release.jks` and its password somewhere other than this computer, for example as an
    attachment in the password manager. GitHub never shows a secret again, so it isn't a backup.
 
-3. Add both to the repository's secrets. The second command asks for the password.
+3. From the project folder, add both to the repository's secrets. The second command asks for the password.
 
    ```powershell
-   [Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\homedown-release.jks")) | gh secret set KEYSTORE_BASE64 --repo jtayobong/HomeDown
-   gh secret set KEYSTORE_PASSWORD --repo jtayobong/HomeDown
+   [Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\homedown-release.jks")) | gh secret set KEYSTORE_BASE64
+   gh secret set KEYSTORE_PASSWORD
    ```
 
-4. Check that both are listed:
+4. Check that both are listed, also from the project folder:
 
    ```powershell
-   gh secret list --repo jtayobong/HomeDown
+   gh secret list
    ```
 
 ## Publishing a version
