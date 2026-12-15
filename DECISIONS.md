@@ -41,17 +41,21 @@ first draft of CLAUDE.md referred to `com.homedown`.
 
 **Why.**
 - `compileSdk` only decides which APIs we can compile against, so using the newest costs nothing.
-- `targetSdk` turns on the newer Android version's behaviour changes. Our test devices are One UI 8
-  (Android 16 / API 36). Targeting 37 would turn on Android 17 behaviour we can't test, and Android
+- `targetSdk` turns on the newer Android version's behaviour changes. Android
   tends to tighten accessibility and background rules with each version, which matters for an app
-  built around an `AccessibilityService`.
+  built around an `AccessibilityService`. Until that service exists, we can't test what targeting 37
+  would change.
 - Google Play's minimum target level doesn't apply, since we distribute through GitHub Releases.
 
 **Consequences.**
 - `compileSdk` is `release(37) { minorApiLevel = 1 }` (API 37.1). The SESL8 libraries and
   `oneui-design` require it. This doesn't change runtime behaviour; `targetSdk` stays 36.
 - Lint reports `OldTargetApi`. This is expected and left visible on purpose as a reminder.
-- **Revisit when** a One UI 9 (Android 17) device is available to test on.
+- **Revisit when** the accessibility service works and can be tested with target 37 on One UI 9.
+
+**Update (2026-12-15).** This entry first assumed the test device ran One UI 8. It runs One UI 9
+(API 37), so a device is no longer the blocker. We keep target 36 until the service exists to test
+against. Nothing has been tested on a real One UI 8 device yet.
 
 ---
 

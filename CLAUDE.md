@@ -9,7 +9,7 @@
 - **UI Framework:** Native Samsung One UI look & feel via **SESL8** (Samsung Extended Support Library) + `io.github.tribalfs:oneui-design` (`@style/OneUITheme` with `meta_998_sesl_app` dynamic palette), ViewBinding, and SESL Preferences/Widgets (`ToolbarLayout`, `SeslSeekBar`, `SeslRecyclerView`)
 - **Architecture & Async:** MVVM with Kotlin Coroutines, `StateFlow`, and lightweight manual dependency injection (`AppContainer`)
 - **Optional Privilege Helper:** **Shizuku** (`dev.rikka.shizuku`) to grant `WRITE_SECURE_SETTINGS` and toggle `HomeDownAccessibilityService` in one tap without manual Settings navigation
-- **Target / Min SDK:** `minSdk = 36` (Android 16 / One UI 8), `targetSdk = 36`, `compileSdk = 37.1` (required by SESL8; raise `targetSdk` only once a One UI 9 device is available to test on; the `OldTargetApi` lint warning is expected)
+- **Target / Min SDK:** `minSdk = 36` (Android 16 / One UI 8), `targetSdk = 36`, `compileSdk = 37.1` (required by SESL8; raise `targetSdk` to 37 only once the accessibility service can be tested on One UI 9, see D-002 in `DECISIONS.md`; the `OldTargetApi` lint warning is expected)
 - **SESL dependencies:** hosted on GitHub Packages; builds need `gpr.user` / `gpr.key` (token with `read:packages`) in `~/.gradle/gradle.properties`, or `GITHUB_ACTOR` / `GITHUB_TOKEN` in CI. Never commit credentials. See `DECISIONS.md` for the rationale behind these choices.
 - **Build & Distribution:** Gradle with Kotlin DSL (`build.gradle.kts`), Version Catalog (`libs.versions.toml`), distributed via **GitHub Releases** (unsigned debug builds locally; release APKs signed automatically in CI via GitHub Actions repository secrets so updates preserve signature continuity)
 
@@ -32,8 +32,9 @@ adb shell settings put secure enabled_accessibility_services io.github.jtayobong
 # Grant WRITE_SECURE_SETTINGS via ADB to test the Shizuku auto-enable path (debug build)
 adb shell pm grant io.github.jtayobong.homedown.debug android.permission.WRITE_SECURE_SETTINGS
 
-# Launch Samsung Home Up directly via ADB
-adb shell monkey -p com.samsung.android.app.homestar -c android.intent.category.LAUNCHER 1
+# Launch Samsung Home Up via ADB (Home Up 18.0.00.42 has no LAUNCHER activity).
+# Android accepts this intent; still to confirm on an unlocked phone that the settings screen opens.
+adb shell am start -a com.samsung.android.app.homestar.action.SETTINGS -p com.samsung.android.app.homestar
 
 # Dump active Home Up window hierarchy to inspect view IDs and node trees
 adb shell uiautomator dump /sdcard/window_dump.xml && adb pull /sdcard/window_dump.xml
