@@ -106,7 +106,15 @@ class FakeHomeUp : HomeUpDriver {
         return true
     }
 
+    /** The user goes to the home screen. */
+    fun leave() {
+        screen = Screen.CLOSED
+        onScreen = null
+        curve = null
+    }
+
     override fun goBack(): Boolean {
+        if (screen == Screen.CLOSED) return true
         go(
             when (screen) {
                 Screen.CURVE -> curveParent

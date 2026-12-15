@@ -288,7 +288,11 @@ class TuningApplier(
         onTimeout: FailureReason = FailureReason.StepTimedOut(name),
         timeoutMs: Long = STEP_TIMEOUT_MS,
         block: suspend () -> T,
-    ): T = withTimeoutOrNull(timeoutMs) { block() } ?: throw AutomationException(onTimeout)
+    ): T {
+        withTimeoutOrNull(timeoutMs) { block() }?.let { return it }
+        val left = onTimeout is FailureReason.StepTimedOut && driver.root() == null
+        throw AutomationException(if (left) FailureReason.LeftHomeUp else onTimeout)
+    }
 
     companion object {
         const val STEP_TIMEOUT_MS = 4_000L

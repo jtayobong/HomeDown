@@ -88,6 +88,7 @@
     <string name="fail_home_up_did_not_open">Home Up didn\'t open in time. Try again.</string>
     <string name="fail_home_up_off">Home Up is turned off. Open Home Up, turn it on at the top of the screen, then try again.</string>
     <string name="fail_gestures_off">Gesture settings are turned off in Home Up. Open Home Up, turn on Gesture settings, then try again.</string>
+    <string name="fail_left">Home Up was closed, or another app came in front of it.</string>
     <string name="fail_home_up_unexpected">Home Up didn\'t respond as expected. Try again. If it keeps happening, an update may have changed Home Up\'s screens.</string>
     <string name="fail_too_slow">Applying the preset took too long.</string>
     <string name="fail_interrupted">It was cancelled before it finished.</string>

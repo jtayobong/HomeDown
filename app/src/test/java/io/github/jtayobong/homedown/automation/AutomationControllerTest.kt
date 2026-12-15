@@ -213,6 +213,16 @@ class AutomationControllerTest {
     }
 
     @Test
+    fun `says so when the user leaves Home Up`() = runTest {
+        val controller = controller().apply { attach(homeUp) }
+        controller.start(appOpen)
+        advanceTimeBy(5_000)
+        homeUp.leave()
+        advanceUntilIdle()
+        assertEquals(AutomationState.Failed(FailureReason.LeftHomeUp, partlyApplied = true), controller.state.value)
+    }
+
+    @Test
     fun `stop ends the run at once`() = runTest {
         val controller = controller().apply { attach(homeUp) }
         controller.start(appOpen)

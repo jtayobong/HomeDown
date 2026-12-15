@@ -40,6 +40,7 @@ private fun FailureReason.explanation(): Int = when (this) {
     FailureReason.HomeUpDidNotOpen -> R.string.fail_home_up_did_not_open
     FailureReason.HomeUpSwitchedOff -> R.string.fail_home_up_off
     FailureReason.GestureSettingsSwitchedOff -> R.string.fail_gestures_off
+    FailureReason.LeftHomeUp -> R.string.fail_left
     is FailureReason.StepTimedOut, is FailureReason.ValueNotAccepted -> R.string.fail_home_up_unexpected
     FailureReason.FlowTimedOut -> R.string.fail_too_slow
     FailureReason.Interrupted -> R.string.fail_interrupted
