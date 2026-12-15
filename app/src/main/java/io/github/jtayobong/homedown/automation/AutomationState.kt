@@ -37,7 +37,7 @@ sealed interface FailureReason {
     /** Home Up didn't accept a value. [item] is for bug reports. */
     data class ValueNotAccepted(val item: String) : FailureReason
 
-    /** The user touched the screen or stopped the run. */
+    /** The user cancelled the run. */
     data object Interrupted : FailureReason
     data object Unexpected : FailureReason
 }

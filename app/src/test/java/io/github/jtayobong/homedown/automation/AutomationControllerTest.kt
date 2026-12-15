@@ -197,10 +197,19 @@ class AutomationControllerTest {
     // Stopping
 
     @Test
-    fun `stops when a gesture is cancelled and leaves the user where they are`() = runTest {
-        homeUp.cancelsGestures = true
-        assertEquals(AutomationState.Failed(FailureReason.Interrupted, partlyApplied = true), apply(appOpen))
-        assertFalse(homeUp.returnedToApp)
+    fun `repeats gestures that the user's touches cut short`() = runTest {
+        homeUp.gesturesToCancel = 3
+        assertCompleted(apply(appOpen))
+        assertEquals(appOpen, homeUp.savedAppOpen())
+    }
+
+    @Test
+    fun `gives up when gestures never complete`() = runTest {
+        homeUp.gesturesToCancel = Int.MAX_VALUE
+        val failed = apply(appOpen) as AutomationState.Failed
+        assertTrue(failed.reason is FailureReason.ValueNotAccepted)
+        assertTrue(failed.partlyApplied)
+        assertTrue(homeUp.returnedToApp)
     }
 
     @Test
@@ -213,7 +222,7 @@ class AutomationControllerTest {
         advanceUntilIdle()
         assertEquals(stoppedAt, currentTime)
         assertEquals(AutomationState.Failed(FailureReason.Interrupted, partlyApplied = true), controller.state.value)
-        assertFalse(homeUp.returnedToApp)
+        assertTrue(homeUp.returnedToApp)
 
         controller.dismissResult()
         assertEquals(AutomationState.Idle, controller.state.value)

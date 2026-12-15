@@ -75,7 +75,8 @@ class FakeHomeUp : HomeUpDriver {
     var ignoresTaps = false
     var ignoresShowOnScreen = false
     var rowsSwapped = false
-    var cancelsGestures = false
+    /** How many of the next gestures the user's touches cut short. */
+    var gesturesToCancel = 0
     var tapOffsetPx = 0f
     var onGesture: () -> Unit = {}
 
@@ -160,7 +161,10 @@ class FakeHomeUp : HomeUpDriver {
     override suspend fun gesture(path: List<ScreenPoint>, durationMs: Long): Boolean {
         delay(durationMs)
         onGesture()
-        if (cancelsGestures) return false
+        if (gesturesToCancel > 0) {
+            gesturesToCancel--
+            return false
+        }
         if (path.size == 1) tap(path.single()) else drag(path.first(), path.last())
         return true
     }

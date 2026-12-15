@@ -210,8 +210,8 @@ takes an estimated 25 to 30 seconds.
   matches.
 - **Reading the screen:** the engine re-reads Home Up every 60 ms during a run instead of reacting to
   accessibility events, because the detailed screens animate constantly. Idle cost is zero.
-- **User takeover:** any touch that isn't ours stops the run. An invisible 1 px overlay detects it.
-  Keep it on screen for the whole run: without it, Samsung froze the app part-way.
+- **User takeover:** replaced by the blocking overlay and Cancel button in D-010. Some window of ours has
+  to stay on screen for the whole run: without one, Samsung froze the app part-way.
 - **`UiNode` instead of mocked `AccessibilityNodeInfo`:** the engine works on a small interface, so it
   can be unit tested against a fake Home Up that behaves like the real one.
 
@@ -251,18 +251,21 @@ takes an estimated 25 to 30 seconds.
 
 **Date:** 2026-12-15 · **Status:** Accepted
 
-**Decision.** A see-through overlay covers the whole screen during a run. It shows the preset's name and
-progress, and a tap anywhere stops the run. It catches taps, except while HomeDown makes its own gesture.
+**Decision.** While a preset is applied, a dimmed layer covers the screen and blocks touches. A card at the
+top shows the preset's name, the progress and a Cancel button. Cancel returns to HomeDown, which says
+whether values were already changed.
 
 **Why.**
-- If it always let touches through, a tap meant to stop the run would also press whatever Home Up has
-  there, such as Reset.
-- If it never did, HomeDown's own taps and drags couldn't reach Home Up.
+- A stray touch no longer ruins a run or presses something in Home Up, such as Reset.
+- HomeDown's own taps and drags have to reach Home Up, so the layer opens just while one is made. The card
+  is a separate window, so that Cancel keeps working at those moments.
 
 **Consequences.**
-- The system applies the switch a moment later, so each gesture waits 60 ms first. A gesture that the
-  overlay catches anyway is repeated. Without that, a slider could look set but not be saved.
-- The 1 px touch detector from D-008 stays, for touches during HomeDown's own gestures and outside the
-  overlay.
-- It uses the accessibility service's own window type, so it needs no "display over other apps"
+- The system applies the switch a moment later, so each gesture waits 60 ms first. A gesture that is
+  blocked anyway is repeated. Without that, a slider could look set but not be saved.
+- A touch during one of our gestures (up to about 0.4 s) can still reach Home Up, and Android then cuts our
+  gesture short. The engine repeats it.
+- Cancel is let through as well when a gesture has to cross the card. The card sits at the top because
+  that is rare there.
+- The overlay uses the accessibility service's own window type, so it needs no "display over other apps"
   permission.

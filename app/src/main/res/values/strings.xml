@@ -11,7 +11,7 @@
 
     <!-- Shown in the phone's Accessibility settings. -->
     <string name="accessibility_service_summary">Applies your animation presets in Home Up</string>
-    <string name="accessibility_service_description">When you apply a preset, HomeDown opens Samsung\'s Home Up app and sets the Home gesture and App open animation options for you by reading its screens, tapping and dragging.\n\nIt only reads Home Up, only works while a preset is being applied, and stops if you touch the screen. HomeDown has no internet access, so nothing leaves your phone.</string>
+    <string name="accessibility_service_description">When you apply a preset, HomeDown opens Samsung\'s Home Up app and sets the Home gesture and App open animation options for you by reading its screens, tapping and dragging.\n\nIt only reads Home Up, and only works while a preset is being applied. Meanwhile it blocks touches and shows a Cancel button. HomeDown has no internet access, so nothing leaves your phone.</string>
 
     <!-- Main screen -->
     <string name="status_off_title">Finish setting up</string>
@@ -72,12 +72,11 @@
 
     <!-- Applying a preset -->
     <string name="apply_title">Apply \"%1$s\"?</string>
-    <string name="apply_message">HomeDown will open Home Up and change its settings for you. This usually takes less than 30 seconds.\n\nWait until you\'re back in HomeDown. Tapping the screen stops the process.</string>
+    <string name="apply_message">HomeDown will open Home Up and change its settings for you. This usually takes less than 30 seconds.\n\nTouches are blocked meanwhile. To stop, tap Cancel at the top of the screen.</string>
     <string name="apply_vibration">Turning on Home gesture tuning makes Home Up turn off Home gesture vibration.</string>
     <string name="run_running_title">Applying \"%1$s\"</string>
     <string name="run_running_message">Opening Home Up</string>
     <string name="run_running_progress">Values set: %1$d of %2$d</string>
-    <string name="overlay_stop">Tap anywhere to stop</string>
     <string name="run_done_title">\"%1$s\" applied</string>
     <string name="run_done_message">Home Up now uses this preset.</string>
     <string name="run_done_vibration">Home Up now uses this preset.\n\nHome Up also turned off Home gesture vibration, as it does whenever Home gesture tuning is turned on. You can find it in Home Up\'s Gesture settings.</string>
@@ -91,7 +90,7 @@
     <string name="fail_gestures_off">Gesture settings are turned off in Home Up. Open Home Up, turn on Gesture settings, then try again.</string>
     <string name="fail_home_up_unexpected">Home Up didn\'t respond as expected. Try again. If it keeps happening, an update may have changed Home Up\'s screens.</string>
     <string name="fail_too_slow">Applying the preset took too long.</string>
-    <string name="fail_interrupted">It was stopped, or the screen was touched.</string>
+    <string name="fail_interrupted">It was cancelled before it finished.</string>
     <string name="fail_unknown">Something went wrong. Try again.</string>
 
     <!-- Editor. Section and slider names follow Home Up's own. -->

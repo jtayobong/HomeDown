@@ -29,12 +29,8 @@ class HomeDownAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         disconnect()
-        // Only the user's taps reach this; our own gestures are let through.
         val overlay = ApplyOverlay(this) { controller.stop() }
         val driver = AccessibilityHomeUpDriver(this, overlay).also { this.driver = it }
-        val touchWatcher = TouchWatcher(this) {
-            if (!driver.isTouching) controller.stop()
-        }
         controller.attach(driver)
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Main).also { scope ->
             scope.launch {
@@ -43,17 +39,9 @@ class HomeDownAccessibilityService : AccessibilityService() {
                         .map { it is AutomationState.Running }
                         .distinctUntilChanged()
                         .collect { running ->
-                            if (running) {
-                                // The watcher only hears about touches on windows below it, so it goes last.
-                                overlay.show()
-                                touchWatcher.start()
-                            } else {
-                                touchWatcher.stop()
-                                overlay.hide()
-                            }
+                            if (running) overlay.show() else overlay.hide()
                         }
                 } finally {
-                    touchWatcher.stop()
                     overlay.hide()
                 }
             }

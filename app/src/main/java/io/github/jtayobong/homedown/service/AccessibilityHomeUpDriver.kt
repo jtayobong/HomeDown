@@ -7,7 +7,6 @@ import android.content.Intent
 import android.graphics.Path
 import android.graphics.Rect
 import android.os.Bundle
-import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import io.github.jtayobong.homedown.automation.Bounds
@@ -25,12 +24,6 @@ class AccessibilityHomeUpDriver(
     private val overlay: ApplyOverlay,
 ) : HomeUpDriver {
     override val density: Float get() = service.resources.displayMetrics.density
-
-    @Volatile
-    private var ownTouchUntil = 0L
-
-    /** Whether a touch seen now may be one of our own gestures. */
-    val isTouching: Boolean get() = SystemClock.elapsedRealtime() < ownTouchUntil
 
     override fun root(): UiNode? {
         // Without this, values can still read as they were before a change.
@@ -69,31 +62,20 @@ class AccessibilityHomeUpDriver(
         val gesture = GestureDescription.Builder()
             .addStroke(GestureDescription.StrokeDescription(line, 0, durationMs))
             .build()
-        return overlay.letThrough { dispatch(gesture) }
+        return overlay.letThrough(path) { dispatch(gesture) }
     }
 
-    private suspend fun dispatch(gesture: GestureDescription): Boolean {
-        ownTouchUntil = Long.MAX_VALUE
-        try {
-            return suspendCancellableCoroutine { continuation ->
-                val callback = object : AccessibilityService.GestureResultCallback() {
-                    override fun onCompleted(description: GestureDescription?) = finish(true)
-                    override fun onCancelled(description: GestureDescription?) = finish(false)
-                    private fun finish(completed: Boolean) {
-                        if (continuation.isActive) continuation.resume(completed)
-                    }
+    private suspend fun dispatch(gesture: GestureDescription): Boolean =
+        suspendCancellableCoroutine { continuation ->
+            val callback = object : AccessibilityService.GestureResultCallback() {
+                override fun onCompleted(description: GestureDescription?) = finish(true)
+                override fun onCancelled(description: GestureDescription?) = finish(false)
+                private fun finish(completed: Boolean) {
+                    if (continuation.isActive) continuation.resume(completed)
                 }
-                if (!service.dispatchGesture(gesture, callback, null)) continuation.resume(false)
             }
-        } finally {
-            ownTouchUntil = SystemClock.elapsedRealtime() + TOUCH_GRACE_MS
+            if (!service.dispatchGesture(gesture, callback, null)) continuation.resume(false)
         }
-    }
-
-    private companion object {
-        /** Our own touches can be reported slightly after the gesture has ended. */
-        const val TOUCH_GRACE_MS = 150L
-    }
 }
 
 private class AccessibilityUiNode(private val node: AccessibilityNodeInfo) : UiNode {

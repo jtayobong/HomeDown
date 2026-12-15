@@ -30,6 +30,9 @@ fun nextCurveDrag(current: CubicBezier, target: CubicBezier): List<CurvePoint>? 
     else -> null
 }
 
+/** Moves the first point of [curve] away and back, to have the curve saved as it is. */
+fun confirmingDrag(curve: CubicBezier): List<CurvePoint> = drag(curve.first, curve.first)
+
 /** Short drags take a detour, so they aren't mistaken for a tap. */
 private fun drag(from: CurvePoint, to: CurvePoint): List<CurvePoint> {
     if (from.distanceTo(to) >= MIN_DRAG) return listOf(from, to)
