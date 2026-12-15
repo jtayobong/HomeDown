@@ -14,8 +14,6 @@
     <string name="accessibility_service_description">When you apply a preset, HomeDown opens Samsung\'s Home Up app and sets the Home gesture and App open animation options for you by reading its screens, tapping and dragging.\n\nIt only reads Home Up, only works while a preset is being applied, and stops if you touch the screen. HomeDown has no internet access, so nothing leaves your phone.</string>
 
     <!-- Main screen -->
-    <string name="status_ready_title">Ready</string>
-    <string name="status_ready_message">HomeDown is set up and can apply presets in Home Up.</string>
     <string name="status_off_title">Finish setting up</string>
     <string name="status_off_message">To apply presets for you, HomeDown needs its accessibility service turned on.</string>
     <string name="status_off_action">Set up</string>
@@ -51,4 +49,94 @@
     <string name="open_accessibility_settings">Open Accessibility settings</string>
     <string name="open_app_info">Open app info</string>
     <string name="error_screen_not_found">Couldn\'t open that screen on this phone.</string>
+
+    <!-- Preset list -->
+    <string name="home_gesture">Home gesture</string>
+    <string name="app_open">App open</string>
+    <string name="create_preset">Create preset</string>
+    <string name="summary_style">Home Up style</string>
+    <string name="summary_simple">Simple, speed %1$d</string>
+    <!-- %1$s is the preset's type, e.g. "Advanced" -->
+    <string name="summary_built_in">Built-in · %1$s</string>
+    <string name="apply">Apply</string>
+    <string name="edit">Edit</string>
+    <string name="make_copy">Make a copy</string>
+    <string name="copy_name">%1$s copy</string>
+    <string name="delete">Delete</string>
+    <string name="delete_message">Delete \"%1$s\"?</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="ok">OK</string>
+    <string name="stop">Stop</string>
+    <string name="storage_failed">Couldn\'t read or change your saved presets.</string>
+
+    <!-- Applying a preset -->
+    <string name="apply_title">Apply \"%1$s\"?</string>
+    <string name="apply_message">HomeDown will open Home Up and change its settings for you. This usually takes less than 30 seconds.\n\nDon\'t touch the screen until you\'re back in HomeDown. Touching it stops the process.</string>
+    <string name="apply_vibration">Turning on Home gesture tuning makes Home Up turn off Home gesture vibration.</string>
+    <string name="run_running_title">Applying \"%1$s\"</string>
+    <string name="run_running_message">Opening Home Up. Don\'t touch the screen.</string>
+    <string name="run_running_progress">Values set: %1$d of %2$d. Don\'t touch the screen.</string>
+    <string name="run_done_title">\"%1$s\" applied</string>
+    <string name="run_done_message">Home Up now uses this preset.</string>
+    <string name="run_done_vibration">Home Up now uses this preset.\n\nHome Up also turned off Home gesture vibration, as it does whenever Home gesture tuning is turned on. You can find it in Home Up\'s Gesture settings.</string>
+    <string name="run_failed_title">\"%1$s\" wasn\'t applied</string>
+    <string name="run_partly_applied">Some values were already changed, so Home Up now has a mix of old and new ones. Apply this or another preset to fix that.</string>
+    <string name="run_failed_detail">Details: %1$s</string>
+    <string name="fail_service">HomeDown\'s accessibility service isn\'t running.</string>
+    <string name="fail_incompatible">HomeDown can\'t use Home Up on this phone right now.</string>
+    <string name="fail_home_up_did_not_open">Home Up didn\'t open in time. Try again.</string>
+    <string name="fail_home_up_off">Home Up is turned off. Open Home Up, turn it on at the top of the screen, then try again.</string>
+    <string name="fail_gestures_off">Gesture settings are turned off in Home Up. Open Home Up, turn on Gesture settings, then try again.</string>
+    <string name="fail_home_up_unexpected">Home Up didn\'t respond as expected. Try again. If it keeps happening, an update may have changed Home Up\'s screens.</string>
+    <string name="fail_too_slow">Applying the preset took too long.</string>
+    <string name="fail_interrupted">It was stopped, or the screen was touched.</string>
+    <string name="fail_unknown">Something went wrong. Try again.</string>
+
+    <!-- Editor. Section and slider names follow Home Up's own. -->
+    <string name="save">Save</string>
+    <string name="save_failed">Couldn\'t save the preset. Try again.</string>
+    <string name="name_hint">Preset name</string>
+    <string name="name_required">Enter a name</string>
+    <string name="discard_message">Discard your changes?</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="mode_simple">Simple</string>
+    <string name="mode_advanced">Advanced</string>
+    <string name="vertical_move">Vertical move</string>
+    <string name="interpolator">Interpolator</string>
+    <string name="section_icon_move">Icon movement</string>
+    <string name="section_icon_scale">Icon scale</string>
+    <string name="section_icon_tracking">Icon tracking position</string>
+    <string name="section_icon_alpha">Icon alpha</string>
+    <string name="section_window_position">Window position</string>
+    <string name="section_window_alpha">Window alpha</string>
+    <string name="section_corner_radius">Corner radius</string>
+    <string name="section_wallpaper">Wallpaper</string>
+    <string name="section_home">Home screen</string>
+    <string name="slider_speed">Speed</string>
+    <string name="slider_damping">Damping</string>
+    <string name="slider_damping_x">Damping X</string>
+    <string name="slider_damping_y">Damping Y</string>
+    <string name="slider_stiffness">Stiffness</string>
+    <string name="slider_stiffness_x">Stiffness X</string>
+    <string name="slider_stiffness_y">Stiffness Y</string>
+    <string name="slider_friction">Friction</string>
+    <string name="slider_position">Position</string>
+    <string name="slider_scale">Scale</string>
+    <string name="slider_duration">Duration</string>
+    <string name="slider_start">Start bound</string>
+    <string name="slider_end">End bound</string>
+    <string name="hint_speed">0 is most expressive, 100 is fastest</string>
+    <string name="hint_damping">Higher means less bounce</string>
+    <string name="hint_stiffness">Higher means faster</string>
+    <string name="hint_friction">Higher stops sooner</string>
+    <string name="hint_tracking">Higher aims closer to the bottom of the icon</string>
+    <string name="curve_x1">Point 1, X</string>
+    <string name="curve_y1">Point 1, Y</string>
+    <string name="curve_x2">Point 2, X</string>
+    <string name="curve_y2">Point 2, Y</string>
+    <!-- %1$s is a slider name -->
+    <string name="decrease">Decrease %1$s</string>
+    <string name="increase">Increase %1$s</string>
 </resources>

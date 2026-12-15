@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="?android:attr/listPreferredItemPaddingStart"
+    android:paddingTop="8dp">
+
+    <androidx.appcompat.widget.AppCompatRadioButton
+        android:id="@+id/scale"
+        style="@style/HomeDown.Radio"
+        android:text="@string/slider_scale" />
+
+    <androidx.appcompat.widget.AppCompatRadioButton
+        android:id="@+id/vertical_move"
+        style="@style/HomeDown.Radio"
+        android:text="@string/vertical_move" />
+</RadioGroup>

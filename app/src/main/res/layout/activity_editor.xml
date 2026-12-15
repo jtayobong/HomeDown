@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dev.oneuiproject.oneui.layout.ToolbarLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:expanded="false"
+    app:showNavButtonAsBack="true">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <!-- Focusable, so the name field doesn't open the keyboard on arrival. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingBottom="24dp">
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card.Text">
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/name_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences"
+                    android:maxLength="50"
+                    android:singleLine="true" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+                android:id="@+id/mode_card"
+                style="@style/HomeDown.Card">
+
+                <RadioGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="?android:attr/listPreferredItemPaddingStart"
+                    android:paddingVertical="8dp">
+
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/mode_simple"
+                        style="@style/HomeDown.Radio"
+                        android:text="@string/mode_simple" />
+
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/mode_advanced"
+                        style="@style/HomeDown.Radio"
+                        android:text="@string/mode_advanced" />
+                </RadioGroup>
+
+                <FrameLayout
+                    android:id="@+id/speed_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sections"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</dev.oneuiproject.oneui.layout.ToolbarLayout>

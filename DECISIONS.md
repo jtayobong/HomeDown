@@ -222,3 +222,25 @@ takes an estimated 25 to 30 seconds.
   reason the UI can explain.
 - A failed or finished run stays in `Failed` or `Completed` until the UI dismisses it, then returns to
   `Idle`.
+
+---
+
+## D-009 — How presets are edited
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.**
+- Every value, including a curve's two points, is edited with a number slider and single-step buttons.
+  A curve also has a preview of its shape, which can't be dragged.
+- Section and slider names follow Home Up's own.
+- Built-in presets can't be changed. Those with values can be copied; the four styles have none.
+- Moving Icon alpha's start past its end (or the reverse) moves the other one along.
+
+**Why.**
+- Sliders reach exact values and work with TalkBack. Dragging can be added later without changing the
+  saved format.
+- Matching names let people compare a preset with what Home Up shows.
+
+**Consequences.**
+- The editor works on a draft (`EditorState`) that keeps the values of unselected modes. Saving keeps
+  only the selected mode, so the other mode's values are gone when the preset is opened again.
