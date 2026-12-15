@@ -6,6 +6,7 @@
     <string name="preset_pixel">Pixel Android 17</string>
     <string name="preset_coloros">ColorOS 16 hybrid</string>
     <string name="preset_hyperos">HyperOS</string>
+    <string name="preset_huawei">Huawei</string>
     <string name="preset_snappy">Snappy</string>
 
     <!-- Shown in the phone's Accessibility settings. -->

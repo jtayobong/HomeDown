@@ -358,3 +358,37 @@ whether values were already changed.
 - `BuiltInPreset` constant names identify saved edits, so they can't be renamed.
 - Importing treats built-in presets as ones the user already has. Names only clash within one feature.
 - The values imitate other systems within what Home Up can do, so they aren't exact copies.
+
+---
+
+## D-015 — Huawei preset
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.** A fifth editable pair, **Huawei**, ships with the app. Its values come from Huawei's launcher
+(`com.huawei.android.launcher` 14.6.0.136).
+
+**Values in the launcher** (phone, not tablet or foldable):
+
+| Animation | Value |
+|---|---|
+| App open: window, corners, home screen | spring, damping 1.157, response 0.2733 s |
+| App open: fade | spring, damping 1.157, response 0.1 s |
+| App close: window, icon, home screen | spring, damping 0.825, response 0.5 s |
+| Home screen scale | 0.88 |
+| Wallpaper scale | 1.1 |
+| Wallpaper, open | 0.45 s, (0.21, 0, 0.4, 1) |
+| Wallpaper, close | 0.65 s, (0.21, 0, 0.05, 1) |
+
+**How they were converted.**
+- Stiffness is (2π / response)², so 158 for closing. Damping 0.825 is rounded to 0.83.
+- Home Up has a duration and a curve where the launcher has a spring. The duration is the time until the
+  spring stays within 0.5% of its target, and the curve is the closest one on a 0.05 grid.
+- Friction, the icon scale and window alpha curves for Home gesture, and icon alpha for App open have no clear
+  match in the launcher, so they keep One UI's defaults.
+
+**Consequences.**
+- The closing spring overshoots by about 1%. Home Up's curves can't, so the home screen doesn't.
+- The launcher uses these springs only if a system setting is on. Without it, closing uses similar springs
+  that vary with the icon's position, and opening is timed differently.
+- The name is **Huawei** because the launcher doesn't say which EMUI or HarmonyOS version it belongs to.
