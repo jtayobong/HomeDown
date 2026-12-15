@@ -144,8 +144,8 @@ App open's Simple speed dial (`speedometerView`) is left out for now.
 **Consequences.**
 - Dragging from the accessibility service still has to be proven, including when both points overlap
   (the default for App open Window alpha).
-- Applying every curve means 10 screens and up to 20 drags, which may exceed the 20-second flow
-  timeout in CLAUDE.md. Skip curves that already match, then time it before changing the limit.
+- Applying every curve means 10 screens and up to 20 drags. The flow timeout was raised for this
+  (D-008).
 - Turning on Home gesture tuning switches off Home gesture vibration. The app must tell the user.
 
 ---
@@ -190,3 +190,35 @@ remove both network permissions in `AndroidManifest.xml` with `tools:node="remov
 - The manifest rule strips these two permissions even if a future library asks for them.
 - `oneui-design`'s QR scanner can't be used: it would crash without ML Kit.
 - After adding or updating a library, check the merged manifest for new permissions and services.
+
+---
+
+## D-008 — How the automation engine works
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Context.** Testing from a real accessibility service (see `docs/HOME_UP_MAP.md`) showed that Home Up
+doesn't save a slider set through accessibility alone, and that applying every value of one feature
+takes an estimated 25 to 30 seconds.
+
+**Decision.**
+- **Time limits:** 60 seconds per feature (raised from 20) and still 4 seconds per step, except 8 seconds
+  for opening Home Up, whose splash screen alone takes about 3.
+- **Sliders:** set the value, tap the slider at that position so Home Up saves it, then read it back
+  and correct the tap if needed. Sliders with more steps than pixels may end up 1 step off.
+- **Curves:** let the page rest for 1 second, drag each point, read the result back and repeat until it
+  matches.
+- **Reading the screen:** the engine re-reads Home Up every 60 ms during a run instead of reacting to
+  accessibility events, because the detailed screens animate constantly. Idle cost is zero.
+- **User takeover:** any touch that isn't ours stops the run. An invisible 1 px overlay detects it.
+  Keep it on screen for the whole run: without it, Samsung froze the app part-way.
+- **`UiNode` instead of mocked `AccessibilityNodeInfo`:** the engine works on a small interface, so it
+  can be unit tested against a fake Home Up that behaves like the real one.
+
+**Consequences.**
+- A run that stops part-way leaves a mix of old and new values. `Failed.partlyApplied` says so, and the
+  UI must tell the user.
+- HomeDown doesn't switch Home Up or its Gesture settings on. If they are off, the run fails with a
+  reason the UI can explain.
+- A failed or finished run stays in `Failed` or `Completed` until the UI dismisses it, then returns to
+  `Idle`.
