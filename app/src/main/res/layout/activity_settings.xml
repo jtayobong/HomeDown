@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dev.oneuiproject.oneui.layout.ToolbarLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:showNavButtonAsBack="true"
+    app:title="@string/settings">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingBottom="24dp">
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+                android:id="@+id/service_card"
+                style="@style/HomeDown.Card">
+
+                <dev.oneuiproject.oneui.widget.CardItemView
+                    android:id="@+id/row_accessibility_settings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:showTopDivider="false"
+                    app:summary="@string/row_settings_summary"
+                    app:title="@string/row_settings_title" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+            <TextView
+                style="@style/HomeDown.SectionTitle"
+                android:text="@string/about" />
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card">
+
+                <dev.oneuiproject.oneui.widget.CardItemView
+                    android:id="@+id/row_access"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:showTopDivider="false"
+                    app:summary="@string/row_access_summary"
+                    app:title="@string/row_access_title" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</dev.oneuiproject.oneui.layout.ToolbarLayout>

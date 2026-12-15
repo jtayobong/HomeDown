@@ -3,6 +3,8 @@ package io.github.jtayobong.homedown.ui
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -55,8 +57,6 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.statusButton.keepTextReadable()
 
-        binding.rowAccess.setOnClickListener { openSetup() }
-        binding.rowAccessibilitySettings.setOnClickListener { openAccessibilitySettings() }
         binding.rowImport.setOnClickListener { pickImport() }
         binding.rowExport.setOnClickListener { pickExport(id = null, getString(R.string.export_file_name)) }
         binding.runOk.setOnClickListener { presetsViewModel.dismissResult() }
@@ -82,10 +82,19 @@ class MainActivity : AppCompatActivity() {
         viewModel.refresh()
     }
 
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.main, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId != R.id.settings) return super.onOptionsItemSelected(item)
+        startActivity(Intent(this, SettingsActivity::class.java))
+        return true
+    }
+
     private fun show(status: SetupStatus) {
         binding.statusCard.isVisible = status != SetupStatus.Ready
-        // Pointless when the phone can't run HomeDown, and the status card leads there otherwise.
-        binding.rowAccessibilitySettings.isVisible = status == SetupStatus.Ready
         val card = status.toCard() ?: return
         binding.statusTitle.setText(card.title)
         binding.statusMessage.setText(card.message)

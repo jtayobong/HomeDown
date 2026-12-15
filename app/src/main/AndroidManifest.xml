@@ -37,6 +37,10 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+        <activity
             android:name=".ui.SetupActivity"
             android:exported="false"
             android:parentActivityName=".ui.MainActivity" />
