@@ -10,7 +10,7 @@ in one go, usually in less than 30 seconds.
 **[Download the latest version](../../releases/latest)**
 
 <p>
-  <img src="docs/images/presets.png" width="250" alt="HomeDown's main screen, with a setup card and the default Home gesture and App open presets">
+  <img src="docs/images/presets.png" width="250" alt="HomeDown's main screen, with a setup card and the built-in Home gesture and App open presets">
   <img src="docs/images/editor.png" width="250" alt="The preset editor, with sliders for how the icon moves">
   <img src="docs/images/curve.png" width="250" alt="The curve editor, with a graph and a slider for each point">
 </p>
