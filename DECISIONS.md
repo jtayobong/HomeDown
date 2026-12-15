@@ -292,3 +292,27 @@ whether values were already changed.
 - The enum constant names are now also a public file format. `PresetXmlTest` pins it.
 - A change that older versions would misread needs a higher file version. Older apps then ask the user
   to update.
+
+---
+
+## D-012 — How releases are built and signed
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.**
+- Pushing a tag such as `v1.2.3` on `main` publishes a signed APK on GitHub Releases. The steps are in
+  `docs/RELEASING.md`.
+- The version comes only from the tag. `versionCode` is `major * 10000 + minor * 100 + patch`. Local
+  builds are called `dev`.
+- The APK is built in one job and signed in another. Gradle has no signing setup.
+- The same build also runs on every pull request and on `main`. It fails if the APK asks for `INTERNET`.
+- GitHub Actions are pinned to exact commits.
+
+**Why.**
+- The signing key can't be replaced without making every user reinstall. Signing in a separate job keeps
+  it away from Gradle and all third-party build code.
+- Taking the version from the tag means they can't disagree.
+
+**Consequences.**
+- Minor and patch can't go above 99.
+- The pinned actions need updating by hand.
