@@ -33,10 +33,11 @@ adb shell settings put secure enabled_accessibility_services io.github.jtayobong
 adb shell pm grant io.github.jtayobong.homedown.debug android.permission.WRITE_SECURE_SETTINGS
 
 # Launch Samsung Home Up via ADB (Home Up 18.0.00.42 has no LAUNCHER activity).
-# Android accepts this intent; still to confirm on an unlocked phone that the settings screen opens.
+# Opens MainActivity. See docs/HOME_UP_MAP.md for screens, view IDs and slider ranges.
 adb shell am start -a com.samsung.android.app.homestar.action.SETTINGS -p com.samsung.android.app.homestar
 
 # Dump active Home Up window hierarchy to inspect view IDs and node trees
+# (fails on the detailed tuning screens: their looping preview never goes idle)
 adb shell uiautomator dump /sdcard/window_dump.xml && adb pull /sdcard/window_dump.xml
 ```
 
