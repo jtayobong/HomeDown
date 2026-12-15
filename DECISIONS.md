@@ -118,3 +118,32 @@ read `oneui-design` (compiled with Kotlin 2.4). Keep the Kotlin version at or ab
 `oneui-design` is compiled with. Use Java 17 for
 `sourceCompatibility` / `targetCompatibility`, and enable ViewBinding (`buildFeatures.viewBinding`),
 as CLAUDE.md specifies.
+
+---
+
+## D-005 — What presets cover in the first version
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Context.** Mapping Home Up (see `docs/HOME_UP_MAP.md`) showed three kinds of control: standard
+sliders with a "set value" action, interpolator curves edited by dragging two points, and a custom
+speed dial.
+
+**Decision.** Presets cover:
+- Home gesture: the four ready-made styles, the Simple slider and Advanced tuning.
+- App open: Advanced tuning.
+- In Advanced tuning: all 22 sliders, the Scale / Vertical move choice and all 10 interpolator curves.
+
+App open's Simple speed dial (`speedometerView`) is left out for now.
+
+**Why.**
+- Curves shape how an animation feels, so presets without them would capture only part of a setup.
+- All 10 curve screens share one editor, and a test drag over ADB landed exactly on target.
+- The speed dial has no "set value" action, and Advanced tuning gives finer control over app opening.
+
+**Consequences.**
+- Dragging from the accessibility service still has to be proven, including when both points overlap
+  (the default for App open Window alpha).
+- Applying every curve means 10 screens and up to 20 drags, which may exceed the 20-second flow
+  timeout in CLAUDE.md. Skip curves that already match, then time it before changing the limit.
+- Turning on Home gesture tuning switches off Home gesture vibration. The app must tell the user.
