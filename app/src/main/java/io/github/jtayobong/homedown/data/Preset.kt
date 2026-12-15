@@ -3,7 +3,7 @@ package io.github.jtayobong.homedown.data
 import kotlinx.serialization.Serializable
 import java.util.UUID
 
-/** A preset saved by the user. Presets that ship with the app are [BuiltInPreset]s. */
+/** A preset saved by the user, or their edit of a [BuiltInPreset] if it has the same id. */
 @Serializable
 data class Preset(
     val name: String,

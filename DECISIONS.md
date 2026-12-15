@@ -232,7 +232,7 @@ takes an estimated 25 to 30 seconds.
 - Every value, including a curve's two points, is edited with a number slider and single-step buttons.
   A curve also has a preview of its shape, which can't be dragged.
 - Section and slider names follow Home Up's own.
-- Built-in presets can't be changed. They can be copied.
+- Built-in presets can't be changed. They can be copied. (Changed by D-014: only the stock ones are locked.)
 - Moving Icon alpha's start past its end (or the reverse) moves the other one along.
 
 **Why.**
@@ -277,7 +277,7 @@ whether values were already changed.
 
 **Decision.**
 - Presets are exported to a versioned XML file (`PresetXml`), either all saved presets or one at a time.
-  Built-in presets aren't exported, since every install has them.
+  Built-in presets aren't exported unless the user edited them, since every install has them.
 - Values are the raw whole numbers from D-006, and names are the enum constant names.
 - Importing only adds. Presets already saved are skipped, and a name that is taken gets a number.
 - An invalid preset is skipped and counted, and the rest of the file is still imported.
@@ -320,7 +320,7 @@ whether values were already changed.
 
 ## D-013 — Built-in presets are One UI's defaults only
 
-**Date:** 2026-12-15 · **Status:** Accepted
+**Date:** 2026-12-15 · **Status:** Partly replaced by D-014, which adds and renames presets
 
 **Decision.**
 - The only built-in presets are **Default Home Gesture** and **Default App Open**.
@@ -334,3 +334,27 @@ whether values were already changed.
 **Consequences.**
 - No saved or exported preset is affected: the app never let anyone copy or export a style.
 - The defaults may differ on other One UI or Home Up versions.
+
+---
+
+## D-014 — More built-in presets, which can be edited
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.**
+- One UI's defaults are now called **Stock**, under both Home gesture and App open.
+- Four more pairs ship with the app: **Pixel Android 17**, **ColorOS 16 hybrid**, **HyperOS** and **Snappy**.
+- These can be edited. The edit is saved as a normal preset with the built-in one's ID and is shown in its
+  place. **Reset to original** deletes the edit.
+- The stock presets stay locked.
+
+**Why.**
+- The list already has a heading for each feature, so names don't need to repeat it.
+- Good starting points make the app useful without hunting for settings.
+- A locked Stock is always a way back.
+
+**Consequences.**
+- An app update can change a built-in preset's values, but the user's edit of it stays as it was.
+- `BuiltInPreset` constant names identify saved edits, so they can't be renamed.
+- Importing treats built-in presets as ones the user already has. Names only clash within one feature.
+- The values imitate other systems within what Home Up can do, so they aren't exact copies.

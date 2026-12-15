@@ -2,8 +2,11 @@
     <string name="app_name">HomeDown</string>
 
     <!-- Built-in presets. -->
-    <string name="preset_default_home_gesture">Default Home Gesture</string>
-    <string name="preset_default_app_open">Default App Open</string>
+    <string name="preset_stock">Stock</string>
+    <string name="preset_pixel">Pixel Android 17</string>
+    <string name="preset_coloros">ColorOS 16 hybrid</string>
+    <string name="preset_hyperos">HyperOS</string>
+    <string name="preset_snappy">Snappy</string>
 
     <!-- Shown in the phone's Accessibility settings. -->
     <string name="accessibility_service_summary">Applies your animation presets in Home Up</string>
@@ -53,12 +56,16 @@
     <string name="summary_simple">Simple, speed %1$d</string>
     <!-- %1$s is the preset's type, e.g. "Advanced" -->
     <string name="summary_built_in">Built-in · %1$s</string>
+    <string name="summary_built_in_edited">Built-in, edited · %1$s</string>
     <string name="apply">Apply</string>
     <string name="edit">Edit</string>
     <string name="make_copy">Make a copy</string>
     <string name="copy_name">%1$s copy</string>
     <string name="delete">Delete</string>
     <string name="delete_message">Delete \"%1$s\"?</string>
+    <string name="reset">Reset to original</string>
+    <string name="reset_message">Undo your changes to \"%1$s\"?</string>
+    <string name="reset_confirm">Reset</string>
     <string name="cancel">Cancel</string>
     <string name="done">Done</string>
     <string name="ok">OK</string>
