@@ -3,6 +3,7 @@ package io.github.jtayobong.homedown.automation
 import io.github.jtayobong.homedown.compat.Compatibility
 import io.github.jtayobong.homedown.compat.HomeUpInfo
 import io.github.jtayobong.homedown.compat.OneUiVersion
+import io.github.jtayobong.homedown.data.AppOpenCurve
 import io.github.jtayobong.homedown.data.AppOpenSlider
 import io.github.jtayobong.homedown.data.AppOpenTuning
 import io.github.jtayobong.homedown.data.BuiltInPreset
@@ -69,6 +70,17 @@ class AutomationControllerTest {
     }
 
     @Test
+    fun `moves curve points off every edge and corner of the pad`() = runTest {
+        val edges = listOf(
+            CubicBezier(94, 0, 78, 62), CubicBezier(100, 50, 100, 0), CubicBezier(0, 100, 0, 100),
+            CubicBezier(0, 0, 100, 100), CubicBezier(100, 0, 100, 0), CubicBezier(50, 0, 0, 50),
+        )
+        AppOpenCurve.entries.zip(edges).forEach { (curve, value) -> homeUp.appOpen.curves[OneUiTargets.curve(curve)] = value }
+        assertCompleted(apply(appOpen.copy(curves = appOpen.curves.mapValues { CubicBezier(31, 72, 64, 88) })))
+        assertTrue(homeUp.savedAppOpen().curves.values.all { it == CubicBezier(31, 72, 64, 88) })
+    }
+
+    @Test
     fun `switches the home screen to vertical move`() = runTest {
         val tuning = appOpen.copy(homeMotion = HomeMotion.VerticalMove(137))
         assertCompleted(apply(tuning))
@@ -131,7 +143,7 @@ class AutomationControllerTest {
     fun `fails without touching anything when Home Up never opens`() = runTest {
         homeUp.opens = false
         assertEquals(AutomationState.Failed(FailureReason.HomeUpDidNotOpen, partlyApplied = false), apply(appOpen))
-        assertEquals(TuningApplier.STEP_TIMEOUT_MS, currentTime)
+        assertEquals(TuningApplier.LAUNCH_TIMEOUT_MS, currentTime)
     }
 
     @Test
@@ -268,7 +280,10 @@ class AutomationControllerTest {
         assertEquals(app.size, app.toSet().size)
     }
 
-    private fun TestScope.controller() = AutomationController(this) { compatible }
+    private fun TestScope.controller(): AutomationController {
+        homeUp.clock = { currentTime }
+        return AutomationController(this) { compatible }
+    }
 
     private fun TestScope.apply(tuning: Tuning): AutomationState {
         val controller = controller().apply { attach(homeUp) }

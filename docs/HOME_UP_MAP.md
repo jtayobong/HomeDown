@@ -144,23 +144,28 @@ old value is back after leaving the screen. A touch on the slider does save it. 
   `x = left + 28 + fraction * (width - 70)` px on this phone, where fraction is the target's place in
   the slider's range. The drawn handle is slightly offset from this. Other screens will need their own
   offsets, so don't rely on these numbers without step 4.
-- Stiffness sliders have 850 steps over about 810 px, so some values probably can't be hit exactly.
-  Not tested.
+- Stiffness sliders have 850 steps over about 810 px, so some values may not be reachable. The five
+  values tried (333, 418, 617, 140 and 260) were all saved exactly.
+- After reopening a screen, a slider can read 1 lower than its saved value: 1.17 came back as 116 and
+  1.18 as 117, while the label was right. 114, 120, 129 and 130 came back unchanged.
 
 **Curves: drags work and are saved.** 200 ms and 400 ms drags landed exactly for both points, and a
-changed curve was still there after reopening its screen.
+changed curve was still there after reopening its screen. Two things make a drag fail:
+- **The page is still moving.** A drag about 0.3 s after the screen opened scrolled the page instead of
+  moving the point, and quick retries kept failing the same way. After 1 s of rest it worked.
+- **The touch starts exactly on the pad's right or bottom edge,** for example on a point at y = 0.
+  It misses. Starting 1 px inside works.
 
-**Timing:** opening a detailed or curve screen takes about 1.6 s, going back 0.1 s, a drag 0.35 s and a
-slider tap 0.25 s. Estimated from these, not measured end to end: 25 to 30 s to apply every value of
-one feature. A curve can only be read on its own screen, so an unchanged one still costs about 2 s.
+**Timing:** full presets took 12 to 23 s (App open) and 21 s (Home gesture), including 3 to 4 s for Home
+Up's splash screen. Two launches took longer than 4.5 s.
 
-**Unexplained:** one multi-step test run finished its drags but never returned its result. It worked when
-repeated.
+**Samsung can freeze HomeDown mid-run.** `FreecessController` in logcat froze the process (`reason: Bg`)
+about 6 s after it was last woken, although its accessibility service was connected. Its timeouts stop
+too. It stalled runs that had no window on screen, and none of the runs that kept the touch-detection
+overlay showing.
 
 ## Still to test
 
-- Home gesture tuning from the service, including stiffness sliders and the Simple slider.
-- Clicking the rows in `recycler_view` by position from the service.
-- A full preset, timed end to end.
+- Whether Samsung ever freezes HomeDown while the overlay is showing, for example in power saving mode.
 - Dragging the speed dial.
 - One UI 8, and other locales (the numbers read from text may be formatted differently).

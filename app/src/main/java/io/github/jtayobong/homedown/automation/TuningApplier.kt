@@ -72,9 +72,10 @@ class TuningApplier(
 
     private suspend fun openHomeUp() {
         if (!driver.launchHomeUp()) throw AutomationException(FailureReason.HomeUpDidNotOpen)
-        // Two steps, because Home Up shows a splash screen first.
-        step("launch", FailureReason.HomeUpDidNotOpen) { poll { it } }
-        step("main screen") { poll { it.findById(OneUiTargets.GESTURE_MENU) } }
+        // Home Up shows a splash screen for about 3 seconds, so this needs longer than other steps.
+        step("main screen", FailureReason.HomeUpDidNotOpen, LAUNCH_TIMEOUT_MS) {
+            poll { it.findById(OneUiTargets.GESTURE_MENU) }
+        }
         delay(SETTLE_MS)
     }
 
@@ -218,10 +219,13 @@ class TuningApplier(
             it.findById(target.section)?.findById(target.row)
         }
         var current = step("read curve ${target.section}") { poll(::readCurve) }
+        var previous: CubicBezier? = null
         var drags = 0
         while (true) {
             val path = nextCurveDrag(current, wanted) ?: break
             if (++drags > MAX_DRAGS) throw AutomationException(FailureReason.ValueNotAccepted(target.section))
+            if (current == previous || drags == 1) delay(PAGE_REST_MS)
+            previous = current
             current = step("drag curve ${target.section}") {
                 val pad = poll { it.findById(OneUiTargets.CURVE_PAD) }.bounds
                 changedAnything = true
@@ -239,8 +243,11 @@ class TuningApplier(
     private fun readCurve(root: UiNode): CubicBezier? =
         root.findById(OneUiTargets.CURVE_TEXT)?.text?.let(::parseCurve)
 
-    private fun CurvePoint.on(pad: Bounds) =
-        ScreenPoint(pad.left + pad.width * x / 100f, pad.bottom - pad.height * y / 100f)
+    /** Kept a pixel inside the right and bottom edges, where a touch would miss the pad. */
+    private fun CurvePoint.on(pad: Bounds) = ScreenPoint(
+        (pad.left + pad.width * x / 100f).coerceAtMost(pad.right - 1f),
+        (pad.bottom - pad.height * y / 100f).coerceAtMost(pad.bottom - 1f),
+    )
 
     // Building blocks
 
@@ -275,13 +282,18 @@ class TuningApplier(
     private suspend fun <T : Any> step(
         name: String,
         onTimeout: FailureReason = FailureReason.StepTimedOut(name),
+        timeoutMs: Long = STEP_TIMEOUT_MS,
         block: suspend () -> T,
-    ): T = withTimeoutOrNull(STEP_TIMEOUT_MS) { block() } ?: throw AutomationException(onTimeout)
+    ): T = withTimeoutOrNull(timeoutMs) { block() } ?: throw AutomationException(onTimeout)
 
     companion object {
         const val STEP_TIMEOUT_MS = 4_000L
+        const val LAUNCH_TIMEOUT_MS = 8_000L
         private const val POLL_MS = 60L
         private const val SETTLE_MS = 300L
+
+        /** A drag on a page that is still moving scrolls it instead of moving the point. */
+        private const val PAGE_REST_MS = 1_000L
         private const val TAP_MS = 60L
         private const val DRAG_MS = 250L
         private const val AFTER_GESTURE_MS = 150L

@@ -41,6 +41,8 @@ class FakeNode(
  * Behaves like the Home Up described in docs/HOME_UP_MAP.md, including its quirks: a slider set
  * directly is lost unless it is then touched, a touch sets the slider from its position, only
  * one slider is on screen at a time, and touching overlapping curve points picks up the first.
+ * Touches on a pad's right or bottom edge miss. A drag that starts while
+ * a screen is still sliding in scrolls the page, and so does any drag before that has settled.
  */
 class FakeHomeUp : HomeUpDriver {
     enum class Screen { CLOSED, MAIN, GESTURES, HOME_GESTURE, APP_OPEN, HOME_GESTURE_ADVANCED, APP_OPEN_ADVANCED, CURVE }
@@ -52,6 +54,8 @@ class FakeHomeUp : HomeUpDriver {
     }
 
     override val density = 2.8125f
+    var clock: () -> Long = { 0 }
+    private var pageSettledAt = 0L
 
     var homeUpOn = true
     var gesturesOn = true
@@ -177,6 +181,11 @@ class FakeHomeUp : HomeUpDriver {
     private fun drag(from: ScreenPoint, to: ScreenPoint) {
         drags++
         val target = curve ?: return
+        if (clock() < pageSettledAt) {
+            pageSettledAt = clock() + 800
+            return
+        }
+        if (from.x >= PAD.right || from.y >= PAD.bottom) return
         val now = feature.curves.getValue(target)
         fun at(p: ScreenPoint) = CurvePoint(
             ((p.x - PAD.left) * 100 / PAD.width).roundToInt().coerceIn(0, 100),
@@ -195,6 +204,7 @@ class FakeHomeUp : HomeUpDriver {
     private fun go(to: Screen) {
         screen = to
         readsUntilReady = 3
+        pageSettledAt = clock() + 900
         // Anything that was set but not touched is lost.
         shown.clear()
         onScreen = null

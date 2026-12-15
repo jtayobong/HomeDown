@@ -202,13 +202,16 @@ doesn't save a slider set through accessibility alone, and that applying every v
 takes an estimated 25 to 30 seconds.
 
 **Decision.**
-- **Time limits:** 60 seconds per feature (raised from 20) and still 4 seconds per step.
+- **Time limits:** 60 seconds per feature (raised from 20) and still 4 seconds per step, except 8 seconds
+  for opening Home Up, whose splash screen alone takes about 3.
 - **Sliders:** set the value, tap the slider at that position so Home Up saves it, then read it back
   and correct the tap if needed. Sliders with more steps than pixels may end up 1 step off.
-- **Curves:** drag each point, read the result back and repeat until it matches.
+- **Curves:** let the page rest for 1 second, drag each point, read the result back and repeat until it
+  matches.
 - **Reading the screen:** the engine re-reads Home Up every 60 ms during a run instead of reacting to
   accessibility events, because the detailed screens animate constantly. Idle cost is zero.
 - **User takeover:** any touch that isn't ours stops the run. An invisible 1 px overlay detects it.
+  Keep it on screen for the whole run: without it, Samsung froze the app part-way.
 - **`UiNode` instead of mocked `AccessibilityNodeInfo`:** the engine works on a small interface, so it
   can be unit tested against a fake Home Up that behaves like the real one.
 
