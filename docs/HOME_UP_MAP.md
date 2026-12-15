@@ -147,6 +147,9 @@ old value is back after leaving the screen. A touch on the slider does save it. 
   offsets, so don't rely on these numbers without step 4.
 - Stiffness sliders have 850 steps over about 810 px, so some values may not be reachable. The five
   values tried (333, 418, 617, 140 and 260) were all saved exactly.
+- Android rounds a tap to a whole pixel. At QHD+ a stiffness slider has about 1.27 px per step, so some
+  values have a single pixel: only x = 435 gave 220, with 219 at 434 and 221 at 436. Corrections must
+  therefore move in whole pixels and not jump back and forth over it (`SliderAim`).
 - After reopening a screen, a slider can read 1 lower than its saved value: 1.17 came back as 116 and
   1.18 as 117, while the label was right. 114, 120, 129 and 130 came back unchanged.
 
