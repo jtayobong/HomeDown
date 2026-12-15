@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------
+# HomeDown .gitignore
+# ---------------------------------------------------------------
+
+# ---- Gradle ----
+.gradle/
+build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+# Keep the Gradle wrapper so CI builds are reproducible
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---- Local machine config (SDK paths, secrets) ----
+local.properties
+*.env
+.env*
+
+# ---- Signing material (CI signs via GitHub Actions secrets) ----
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+signing.properties
+
+# ---- Build outputs ----
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output-metadata.json
+/app/release/
+/app/debug/
+
+# ---- UI hierarchy dumps (may contain on-device window content) ----
+window_dump.xml
+*window_dump*.xml
+/dumps/
+
+# ---- Android Studio / IntelliJ ----
+*.iml
+.idea/*
+# Share code style and a few project-wide settings
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+!.idea/runConfigurations.xml
+.navigation/
+
+# ---- Logs, captures & profiler output ----
+*.log
+*.hprof
+*.trace
+logcat*.txt
+bugreport*.zip
+
+# ---- Lint / test reports outside build/ ----
+lint-results*.html
+lint-results*.xml
+
+# ---- Claude Code local settings ----
+.claude/settings.local.json
+
+# ---- OS clutter ----
+.DS_Store
+Thumbs.db
+desktop.ini
