@@ -5,6 +5,7 @@ import android.content.Context
 import io.github.jtayobong.homedown.automation.AutomationController
 import io.github.jtayobong.homedown.compat.CompatibilityChecker
 import io.github.jtayobong.homedown.data.PresetRepository
+import io.github.jtayobong.homedown.service.ServiceSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -18,6 +19,7 @@ class AppContainer(context: Context) {
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     val compatibilityChecker = CompatibilityChecker(context)
+    val serviceSettings = ServiceSettings(context)
     val presetRepository by lazy { PresetRepository.create(context) }
     val automationController = AutomationController(applicationScope, compatibilityChecker::check)
 }

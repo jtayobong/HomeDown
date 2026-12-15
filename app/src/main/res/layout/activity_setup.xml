@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dev.oneuiproject.oneui.layout.ToolbarLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:showNavButtonAsBack="true"
+    app:title="@string/setup_title">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingBottom="24dp">
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card.Text">
+
+                <TextView
+                    style="@style/HomeDown.CardTitle"
+                    android:text="@string/disclosure_does_title" />
+                <TextView
+                    style="@style/HomeDown.CardBody"
+                    android:text="@string/disclosure_does_body" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card.Text">
+
+                <TextView
+                    style="@style/HomeDown.CardTitle"
+                    android:text="@string/disclosure_why_title" />
+                <TextView
+                    style="@style/HomeDown.CardBody"
+                    android:text="@string/disclosure_why_body" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card.Text">
+
+                <TextView
+                    style="@style/HomeDown.CardTitle"
+                    android:text="@string/disclosure_limits_title" />
+                <TextView
+                    style="@style/HomeDown.CardBody"
+                    android:text="@string/disclosure_limits_body" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/continue_button"
+                    style="@style/HomeDown.PrimaryButton"
+                    android:text="@string/setup_continue" />
+
+            <LinearLayout
+                android:id="@+id/steps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card.Text">
+
+                <TextView
+                    style="@style/HomeDown.CardTitle"
+                    android:text="@string/step_enable_title" />
+                <TextView
+                    style="@style/HomeDown.CardBody"
+                    android:text="@string/step_enable_body" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/settings_button"
+                    style="@style/HomeDown.PrimaryButton"
+                    android:text="@string/open_accessibility_settings" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card.Text">
+
+                <TextView
+                    style="@style/HomeDown.CardTitle"
+                    android:text="@string/step_restricted_title" />
+                <TextView
+                    style="@style/HomeDown.CardBody"
+                    android:text="@string/step_restricted_body" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/app_info_button"
+                    style="@style/HomeDown.SecondaryButton"
+                    android:text="@string/open_app_info" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</dev.oneuiproject.oneui.layout.ToolbarLayout>

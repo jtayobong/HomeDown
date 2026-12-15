@@ -115,7 +115,7 @@ palette doesn't apply on debug builds, consider a debug-only copy of that file i
 The root `build.gradle.kts` does declare it with `apply false` at version `2.4.10`. That only raises
 the Kotlin version used by AGP's built-in support: AGP 9.5.3 defaults to Kotlin 2.2, which can't
 read `oneui-design` (compiled with Kotlin 2.4). Keep the Kotlin version at or above whatever
-`oneui-design` is compiled with. Use Java 17 for
+`oneui-design` is compiled with. Use Java 21 (raised from 17, because the SESL libraries are built for 21) for
 `sourceCompatibility` / `targetCompatibility`, and enable ViewBinding (`buildFeatures.viewBinding`),
 as CLAUDE.md specifies.
 

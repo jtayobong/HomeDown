@@ -11,6 +11,7 @@ import io.github.jtayobong.homedown.data.HomeMotion
 object OneUiTargets {
     /** Also declared in the manifest's `<queries>` and in accessibility_service_config.xml. */
     const val HOME_UP_PACKAGE = "com.samsung.android.app.homestar"
+    const val HOME_UP_STORE_URI = "samsungapps://ProductDetail/$HOME_UP_PACKAGE"
     const val ACTION_OPEN_HOME_UP = "com.samsung.android.app.homestar.action.SETTINGS"
 
     // Shared switch bar. The switch itself rejects clicks; its container accepts them.
