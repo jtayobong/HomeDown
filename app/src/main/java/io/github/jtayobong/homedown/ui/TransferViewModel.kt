@@ -8,8 +8,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.jtayobong.homedown.HomeDownApp
+import io.github.jtayobong.homedown.data.BuiltInPreset
 import io.github.jtayobong.homedown.data.Preset
 import io.github.jtayobong.homedown.data.PresetXml
+import io.github.jtayobong.homedown.ui.editor.kind
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,6 +37,8 @@ sealed interface TransferResult {
 /** Exports saved presets to a file, and imports them from one. */
 class TransferViewModel(
     private val presets: Flow<List<Preset>>,
+    /** Built-in presets as they ship, under their shown names. */
+    private val builtIns: List<Preset>,
     private val savePresets: suspend (List<Preset>) -> Unit,
     private val savedState: SavedStateHandle,
 ) : ViewModel() {
@@ -68,7 +72,9 @@ class TransferViewModel(
                     PresetXml.Result.NotAPresetFile -> TransferResult.NotAPresetFile
                     PresetXml.Result.NewerVersion -> TransferResult.NewerVersion
                     is PresetXml.Result.Presets -> {
-                        val new = newPresets(file.presets, presets.first())
+                        val saved = presets.first()
+                        val savedIds = saved.map { it.id }.toSet()
+                        val new = newPresets(file.presets, builtIns.filterNot { it.id in savedIds } + saved)
                         savePresets(new)
                         TransferResult.Imported(new.size, file.presets.size - new.size, file.unreadable)
                     }
@@ -88,24 +94,26 @@ class TransferViewModel(
 
         val Factory = viewModelFactory {
             initializer {
-                val repository = (this[APPLICATION_KEY] as HomeDownApp).container.presetRepository
-                TransferViewModel(repository.presets, repository::saveAll, createSavedStateHandle())
+                val app = this[APPLICATION_KEY] as HomeDownApp
+                val repository = app.container.presetRepository
+                val builtIns = BuiltInPreset.entries.map { Preset(app.getString(it.nameRes), it.tuning, it.id) }
+                TransferViewModel(repository.presets, builtIns, repository::saveAll, createSavedStateHandle())
             }
         }
     }
 }
 
 /**
- * Leaves out presets that are already saved, and numbers names that are taken: "Snappy" becomes
- * "Snappy (2)". A preset saved under such a number counts as already saved too, so importing a file
- * twice adds nothing the second time.
+ * Leaves out presets the user already has, and numbers names that are taken: "Snappy" becomes
+ * "Snappy (2)". Home gesture and App open presets can share a name. A preset saved under such a number
+ * counts as already saved too, so importing a file twice adds nothing the second time.
  */
 internal fun newPresets(imported: List<Preset>, saved: List<Preset>): List<Preset> {
     val result = saved.toMutableList()
     imported.forEach { preset ->
         val names = generateSequence(1) { it + 1 }.map { if (it == 1) preset.name else "${preset.name} ($it)" }
         for (name in names) {
-            val existing = result.filter { it.name == name }
+            val existing = result.filter { it.name == name && it.tuning.kind == preset.tuning.kind }
             if (existing.any { it.tuning == preset.tuning }) break
             if (existing.isEmpty()) {
                 result += preset.copy(name = name)

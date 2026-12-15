@@ -19,7 +19,9 @@ in one go, usually in less than 30 seconds.
 
 - **Home gesture animation tuning:** Simple tuning and Advanced tuning.
 - **App open animation tuning:** Advanced tuning.
-- Go back to One UI's defaults with **Default Home Gesture** and **Default App Open**.
+- Start from a built-in preset: **Pixel Android 17**, **ColorOS 16 hybrid**, **HyperOS** or **Snappy**. You can
+  edit them and reset them to the original.
+- Go back to One UI's defaults with **Stock**.
 - Create and edit your own presets, including the interpolator curves.
 - Export presets to an XML file and import ones that others share.
 
@@ -67,7 +69,7 @@ tuning is on.
 
 ## Share presets
 
-**Export presets** saves all your presets to one XML file. To export just one, tap it and choose **Export**.
+**Export presets** saves all your presets, including built-in ones you edited, to one XML file. To export just one, tap it and choose **Export**.
 **Import presets** adds the ones in a file to your list and never replaces a preset you already have.
 
 ## Privacy
@@ -85,7 +87,12 @@ limited:
 - App open's **Simple tuning** speed dial and **Blur animation tuning** aren't supported.
 - Home Up's ready-made Home gesture styles (Classic, Elegance, Dynamic and Sweet) aren't included. Pick them in
   Home Up itself.
+- The built-in presets imitate other systems as closely as Home Up's settings allow. They aren't exact copies.
 - An update to Home Up can change its screens and stop HomeDown from working until it's updated too.
+
+## Credits
+
+The **Snappy** preset comes from [a post on r/oneui](https://www.reddit.com/r/oneui/comments/1roxgtp/custom_oneui_8_animations_for_a_snappier_but/).
 
 ## Build it yourself
 

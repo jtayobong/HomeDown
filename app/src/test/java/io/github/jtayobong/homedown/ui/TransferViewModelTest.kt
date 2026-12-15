@@ -1,6 +1,7 @@
 package io.github.jtayobong.homedown.ui
 
 import androidx.lifecycle.SavedStateHandle
+import io.github.jtayobong.homedown.data.BuiltInPreset
 import io.github.jtayobong.homedown.data.HomeGestureTuning
 import io.github.jtayobong.homedown.data.Preset
 import io.github.jtayobong.homedown.data.PresetXml
@@ -22,6 +23,10 @@ class TransferViewModelTest {
     private val calm = Preset("Calm", HomeGestureTuning.Simple(10))
     private val fast = Preset("Fast", HomeGestureTuning.Simple(90))
     private val stored = MutableStateFlow(listOf(calm, fast))
+    private val builtIns = listOf(
+        Preset("Snappy", BuiltInPreset.SNAPPY_HOME_GESTURE.tuning, "built-in 1"),
+        Preset("Snappy", BuiltInPreset.SNAPPY_APP_OPEN.tuning, "built-in 2"),
+    )
     private val savedState = SavedStateHandle()
 
     @Before
@@ -30,7 +35,7 @@ class TransferViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun viewModel() = TransferViewModel(stored, { stored.value += it }, savedState)
+    private fun viewModel() = TransferViewModel(stored, builtIns, { stored.value += it }, savedState)
     private fun storedNames() = stored.value.map { it.name }
 
     @Test
@@ -63,6 +68,16 @@ class TransferViewModelTest {
         viewModel.import { file }
         assertEquals(TransferResult.Imported(added = 0, alreadySaved = 3, unreadable = 0), viewModel.result.value)
         assertEquals(4, stored.value.size)
+    }
+
+    @Test
+    fun `importing compares with built-in presets, and each kind has its own names`() {
+        val changed = Preset("Snappy", BuiltInPreset.HYPEROS_APP_OPEN.tuning)
+        val sameNameOtherKind = Preset("Calm", BuiltInPreset.HYPEROS_APP_OPEN.tuning)
+        val viewModel = viewModel()
+        viewModel.import { PresetXml.write(builtIns + changed + sameNameOtherKind) }
+        assertEquals(TransferResult.Imported(added = 2, alreadySaved = 2, unreadable = 0), viewModel.result.value)
+        assertEquals(listOf("Calm", "Fast", "Snappy (2)", "Calm"), storedNames())
     }
 
     @Test

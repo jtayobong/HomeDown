@@ -24,10 +24,8 @@ import io.github.jtayobong.homedown.automation.AutomationState
 import io.github.jtayobong.homedown.automation.OneUiTargets
 import io.github.jtayobong.homedown.compat.Compatibility
 import io.github.jtayobong.homedown.data.AppOpenTuning
-import io.github.jtayobong.homedown.data.BuiltInPreset
 import io.github.jtayobong.homedown.data.HomeGestureTuning
 import io.github.jtayobong.homedown.data.Preset
-import io.github.jtayobong.homedown.data.Tuning
 import io.github.jtayobong.homedown.databinding.ActivityMainBinding
 import io.github.jtayobong.homedown.ui.editor.EditorActivity
 import io.github.jtayobong.homedown.ui.editor.EditorState
@@ -138,13 +136,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** A row in the list. [id] is null for presets that ship with the app. */
-    private class PresetRow(val name: String, val tuning: Tuning, val id: String?)
-
     private fun showPresets(saved: List<Preset>) {
-        binding.rowExport.isVisible = saved.isNotEmpty()
-        val rows = BuiltInPreset.entries.map { PresetRow(getString(it.nameRes), it.tuning, id = null) } +
-            saved.map { PresetRow(it.name, it.tuning, it.id) }
+        val rows = presetRows(saved) { getString(it.nameRes) }
+        binding.rowExport.isVisible = rows.any { it.saved }
         val (homeGesture, appOpen) = rows.partition { it.tuning.kind == TuningKind.HOME_GESTURE }
         fill(binding.homeGestureCard, TuningKind.HOME_GESTURE, homeGesture)
         fill(binding.appOpenCard, TuningKind.APP_OPEN, appOpen)
@@ -172,20 +166,25 @@ class MainActivity : AppCompatActivity() {
             is HomeGestureTuning.Simple -> getString(R.string.summary_simple, tuning.speed)
             is HomeGestureTuning.Advanced, is AppOpenTuning.Advanced -> getString(R.string.mode_advanced)
         }
-        return if (id == null) getString(R.string.summary_built_in, type) else type
+        return when {
+            canReset -> getString(R.string.summary_built_in_edited, type)
+            builtIn != null -> getString(R.string.summary_built_in, type)
+            else -> type
+        }
     }
 
     private fun showActions(row: PresetRow) {
         val actions = buildList {
             add(Action(R.string.apply) { confirmApply(row) })
-            if (row.id != null) {
+            if (row.canEdit) {
                 add(Action(R.string.edit) {
                     EditorActivity.open(this@MainActivity, EditorState.from(row.tuning, row.name, row.id))
                 })
             }
             add(Action(R.string.make_copy) { copy(row) })
-            if (row.id != null) add(Action(R.string.export) { pickExport(row.id, row.name) })
-            if (row.id != null) add(Action(R.string.delete) { confirmDelete(row.id, row.name) })
+            if (row.saved) add(Action(R.string.export) { pickExport(row.id, row.name) })
+            if (row.canReset) add(Action(R.string.reset) { confirmReset(row) })
+            if (row.canDelete) add(Action(R.string.delete) { confirmDelete(row) })
         }
         show(
             AlertDialog.Builder(this)
@@ -221,11 +220,19 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
-    private fun confirmDelete(id: String, name: String) = show(
+    private fun confirmDelete(row: PresetRow) = show(
         AlertDialog.Builder(this)
-            .setMessage(getString(R.string.delete_message, name))
+            .setMessage(getString(R.string.delete_message, row.name))
             .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.delete) { _, _ -> presetsViewModel.delete(id) },
+            .setPositiveButton(R.string.delete) { _, _ -> presetsViewModel.delete(row.id) },
+    )
+
+    /** Deleting the user's edit brings back the original. */
+    private fun confirmReset(row: PresetRow) = show(
+        AlertDialog.Builder(this)
+            .setMessage(getString(R.string.reset_message, row.name))
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.reset_confirm) { _, _ -> presetsViewModel.delete(row.id) },
     )
 
     private fun show(builder: AlertDialog.Builder) {

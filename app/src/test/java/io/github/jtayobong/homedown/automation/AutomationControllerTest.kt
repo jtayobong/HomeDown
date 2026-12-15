@@ -30,8 +30,8 @@ import kotlin.math.abs
 class AutomationControllerTest {
     private val compatible: Compatibility = Compatibility.Compatible(OneUiVersion(90_000), HomeUpInfo("18", 18, true))
     private val homeUp = FakeHomeUp()
-    private val homeGesture = BuiltInPreset.DEFAULT_HOME_GESTURE.tuning as HomeGestureTuning.Advanced
-    private val appOpen = BuiltInPreset.DEFAULT_APP_OPEN.tuning as AppOpenTuning.Advanced
+    private val homeGesture = BuiltInPreset.STOCK_HOME_GESTURE.tuning as HomeGestureTuning.Advanced
+    private val appOpen = BuiltInPreset.STOCK_APP_OPEN.tuning as AppOpenTuning.Advanced
 
     // Applying
 

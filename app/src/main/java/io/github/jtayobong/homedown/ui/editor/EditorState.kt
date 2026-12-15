@@ -116,8 +116,8 @@ data class EditorState(
         }
 
         private fun defaults(kind: TuningKind) = when (kind) {
-            TuningKind.HOME_GESTURE -> BuiltInPreset.DEFAULT_HOME_GESTURE
-            TuningKind.APP_OPEN -> BuiltInPreset.DEFAULT_APP_OPEN
+            TuningKind.HOME_GESTURE -> BuiltInPreset.STOCK_HOME_GESTURE
+            TuningKind.APP_OPEN -> BuiltInPreset.STOCK_APP_OPEN
         }.tuning
 
         private fun EditorState.withDetails(tuning: Tuning): EditorState = when (tuning) {

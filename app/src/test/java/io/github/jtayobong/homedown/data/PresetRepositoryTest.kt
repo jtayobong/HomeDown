@@ -27,9 +27,9 @@ class PresetRepositoryTest {
     fun `every kind of tuning survives a restart`() = runTest {
         val saved = (BuiltInPreset.entries.map { it.tuning } + listOf(
             HomeGestureTuning.Simple(70),
-            (BuiltInPreset.DEFAULT_APP_OPEN.tuning as AppOpenTuning.Advanced)
+            (BuiltInPreset.STOCK_APP_OPEN.tuning as AppOpenTuning.Advanced)
                 .copy(homeMotion = HomeMotion.VerticalMove(90)),
-        )).mapIndexed { i, tuning -> Preset("Preset $i", tuning) }
+        )).mapIndexed { i, tuning -> Preset("Preset ${'a' + i}", tuning) }
 
         withStore { store -> PresetRepository(store).let { repo -> saved.forEach { repo.save(it) } } }
 
@@ -92,7 +92,7 @@ class PresetRepositoryTest {
             """.trimIndent()
             store.edit { it[stringPreferencesKey("preset_abc")] = json }
             assertEquals(
-                listOf(Preset("Mine", BuiltInPreset.DEFAULT_APP_OPEN.tuning, "abc")),
+                listOf(Preset("Mine", BuiltInPreset.STOCK_APP_OPEN.tuning, "abc")),
                 PresetRepository(store).presets.first(),
             )
         }
@@ -101,7 +101,7 @@ class PresetRepositoryTest {
     /** Same purpose as above, for Home gesture presets. */
     @Test
     fun `reads the saved format of home gesture presets`() = runTest {
-        val advanced = BuiltInPreset.DEFAULT_HOME_GESTURE.tuning as HomeGestureTuning.Advanced
+        val advanced = BuiltInPreset.STOCK_HOME_GESTURE.tuning as HomeGestureTuning.Advanced
         val cases = mapOf(
             """{"type":"home_gesture_simple","speed":70}""" to HomeGestureTuning.Simple(70),
             """
