@@ -109,3 +109,7 @@ The One UI look comes from [oneui-design](https://github.com/tribalfs/oneui-desi
 
 HomeDown is an independent project. It isn't made, endorsed or supported by Samsung. Samsung, One UI, Good
 Lock and Home Up are Samsung's names.
+
+## License
+
+HomeDown is available under the [MIT License](LICENSE).
