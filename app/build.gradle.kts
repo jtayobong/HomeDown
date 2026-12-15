@@ -11,14 +11,24 @@ android {
     defaultConfig {
         applicationId = "io.github.jtayobong.homedown"
         minSdk = 36
-        targetSdk = 37
+        // Compile against 37, but only opt into behaviour we can test on One UI 8 (API 36).
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    buildFeatures {
+        viewBinding = true
+    }
+
     buildTypes {
+        debug {
+            // Locally-signed debug builds install alongside CI-signed releases.
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
         release {
             optimization {
                 enable = true
@@ -27,8 +37,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
