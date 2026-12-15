@@ -93,15 +93,15 @@ class AutomationController(
         } catch (e: AutomationException) {
             failed(e.reason)
         } catch (e: CancellationException) {
+            // Back to our app, which says whether values were already changed.
+            if (stopReason == FailureReason.Interrupted) driver.returnToApp()
             _state.value = failed(stopReason)
             throw e
         } catch (_: RuntimeException) {
             // Accessibility calls can throw if Home Up or the service goes away mid-call.
             failed(FailureReason.Unexpected)
         }
-        // If the user took over, leave them where they are.
-        val interrupted = (result as? AutomationState.Failed)?.reason == FailureReason.Interrupted
-        if (!interrupted) driver.returnToApp()
+        driver.returnToApp()
         _state.value = result
     }
 

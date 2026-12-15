@@ -210,8 +210,8 @@ takes an estimated 25 to 30 seconds.
   matches.
 - **Reading the screen:** the engine re-reads Home Up every 60 ms during a run instead of reacting to
   accessibility events, because the detailed screens animate constantly. Idle cost is zero.
-- **User takeover:** any touch that isn't ours stops the run. An invisible 1 px overlay detects it.
-  Keep it on screen for the whole run: without it, Samsung froze the app part-way.
+- **User takeover:** replaced by the blocking overlay and Cancel button in D-010. Some window of ours has
+  to stay on screen for the whole run: without one, Samsung froze the app part-way.
 - **`UiNode` instead of mocked `AccessibilityNodeInfo`:** the engine works on a small interface, so it
   can be unit tested against a fake Home Up that behaves like the real one.
 
@@ -244,3 +244,51 @@ takes an estimated 25 to 30 seconds.
 **Consequences.**
 - The editor works on a draft (`EditorState`) that keeps the values of unselected modes. Saving keeps
   only the selected mode, so the other mode's values are gone when the preset is opened again.
+
+---
+
+## D-010 — Overlay while a preset is applied
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.** While a preset is applied, a dimmed layer covers the screen and blocks touches. A card at the
+top shows the preset's name, the progress and a Cancel button. Cancel returns to HomeDown, which says
+whether values were already changed.
+
+**Why.**
+- A stray touch no longer ruins a run or presses something in Home Up, such as Reset.
+- HomeDown's own taps and drags have to reach Home Up, so the layer opens just while one is made. The card
+  is a separate window, so that Cancel keeps working at those moments.
+
+**Consequences.**
+- The system applies the switch a moment later, so each gesture waits 60 ms first. A gesture that is
+  blocked anyway is repeated. Without that, a slider could look set but not be saved.
+- A touch during one of our gestures (up to about 0.4 s) can still reach Home Up, and Android then cuts our
+  gesture short. The engine repeats it.
+- Cancel is let through as well when a gesture has to cross the card. The card sits at the top because
+  that is rare there.
+- The overlay uses the accessibility service's own window type, so it needs no "display over other apps"
+  permission.
+
+---
+
+## D-011 — Importing and exporting presets
+
+**Date:** 2026-12-15 · **Status:** Accepted
+
+**Decision.**
+- Presets are exported to a versioned XML file (`PresetXml`), either all saved presets or one at a time.
+  Built-in presets aren't exported, since every install has them.
+- Values are the raw whole numbers from D-006, and names are the enum constant names.
+- Importing only adds. Presets already saved are skipped, and a name that is taken gets a number.
+- An invalid preset is skipped and counted, and the rest of the file is still imported.
+- Files are opened and saved with Android's file picker, so no storage permission is needed.
+
+**Why.**
+- Files come from other people, so each preset goes through the same checks as the app's own values.
+  Files with a DOCTYPE or over 1 MB are refused.
+
+**Consequences.**
+- The enum constant names are now also a public file format. `PresetXmlTest` pins it.
+- A change that older versions would misread needs a higher file version. Older apps then ask the user
+  to update.

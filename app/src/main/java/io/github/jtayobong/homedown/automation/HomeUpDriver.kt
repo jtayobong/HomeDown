@@ -11,6 +11,6 @@ interface HomeUpDriver {
     fun goBack(): Boolean
     fun returnToApp()
 
-    /** Drags through [path]; a single point is a tap. False if the gesture was cancelled. */
+    /** Drags through [path]; a single point is a tap. False if it was cut short, as a touch by the user does. */
     suspend fun gesture(path: List<ScreenPoint>, durationMs: Long): Boolean
 }

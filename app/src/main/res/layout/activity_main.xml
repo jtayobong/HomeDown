@@ -77,6 +77,24 @@
             <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card">
 
                 <dev.oneuiproject.oneui.widget.CardItemView
+                    android:id="@+id/row_import"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:showTopDivider="false"
+                    app:summary="@string/import_summary"
+                    app:title="@string/import_title" />
+                <dev.oneuiproject.oneui.widget.CardItemView
+                    android:id="@+id/row_export"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:showTopDivider="true"
+                    app:summary="@string/export_summary"
+                    app:title="@string/export_title" />
+            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+            <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/HomeDown.Card">
+
+                <dev.oneuiproject.oneui.widget.CardItemView
                     android:id="@+id/row_access"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

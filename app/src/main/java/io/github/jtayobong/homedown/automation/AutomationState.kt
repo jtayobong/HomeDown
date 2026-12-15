@@ -30,6 +30,9 @@ sealed interface FailureReason {
     data object HomeUpSwitchedOff : FailureReason
     data object GestureSettingsSwitchedOff : FailureReason
 
+    /** The user went to the home screen, or another app came in front. */
+    data object LeftHomeUp : FailureReason
+
     /** Home Up didn't respond, or its screens have changed. [step] is for bug reports. */
     data class StepTimedOut(val step: String) : FailureReason
     data object FlowTimedOut : FailureReason
@@ -37,7 +40,7 @@ sealed interface FailureReason {
     /** Home Up didn't accept a value. [item] is for bug reports. */
     data class ValueNotAccepted(val item: String) : FailureReason
 
-    /** The user touched the screen or stopped the run. */
+    /** The user cancelled the run. */
     data object Interrupted : FailureReason
     data object Unexpected : FailureReason
 }

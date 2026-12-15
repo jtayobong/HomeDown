@@ -180,7 +180,8 @@ class TuningApplier(
     private suspend fun tapUntilSaved(target: SliderTarget, wanted: Int, bounds: Bounds, aim: SliderAim) {
         var x = aim.xFor(wanted)
         repeat(MAX_TAPS) { attempt ->
-            gesture(listOf(ScreenPoint(x, bounds.centerY)), TAP_MS)
+            // The slider already shows the wanted value, so a tap cut short would look like a success.
+            if (!gesture(listOf(ScreenPoint(x, bounds.centerY)), TAP_MS)) return@repeat
             val actual = poll { it.findSlider(target)?.slider }.value
             // Try at least twice for an exact hit before accepting a neighbour.
             val allowed = if (attempt == 0) 0 else aim.tolerance
@@ -221,15 +222,17 @@ class TuningApplier(
         var current = step("read curve ${target.section}") { poll(::readCurve) }
         var previous: CubicBezier? = null
         var drags = 0
+        var completed = true
         while (true) {
-            val path = nextCurveDrag(current, wanted) ?: break
+            // After a drag that was cut short, the curve may look right without being saved.
+            val path = nextCurveDrag(current, wanted) ?: if (completed) break else confirmingDrag(wanted)
             if (++drags > MAX_DRAGS) throw AutomationException(FailureReason.ValueNotAccepted(target.section))
             if (current == previous || drags == 1) delay(PAGE_REST_MS)
             previous = current
             current = step("drag curve ${target.section}") {
                 val pad = poll { it.findById(OneUiTargets.CURVE_PAD) }.bounds
                 changedAnything = true
-                gesture(path.map { it.on(pad) }, DRAG_MS)
+                completed = gesture(path.map { it.on(pad) }, DRAG_MS)
                 poll(::readCurve)
             }
         }
@@ -265,10 +268,11 @@ class TuningApplier(
         poll { root -> target(root)?.takeIf { it.isEnabled && it.click() } }
     }
 
-    private suspend fun gesture(path: List<ScreenPoint>, durationMs: Long) {
-        // A touch by the user cancels our gesture.
-        if (!driver.gesture(path, durationMs)) throw AutomationException(FailureReason.Interrupted)
+    /** False if it was cut short, so it has to be repeated. */
+    private suspend fun gesture(path: List<ScreenPoint>, durationMs: Long): Boolean {
+        val completed = driver.gesture(path, durationMs)
         delay(AFTER_GESTURE_MS)
+        return completed
     }
 
     /** Re-reads the screen until [read] finds something. Only use inside a [step]. */
@@ -284,7 +288,11 @@ class TuningApplier(
         onTimeout: FailureReason = FailureReason.StepTimedOut(name),
         timeoutMs: Long = STEP_TIMEOUT_MS,
         block: suspend () -> T,
-    ): T = withTimeoutOrNull(timeoutMs) { block() } ?: throw AutomationException(onTimeout)
+    ): T {
+        withTimeoutOrNull(timeoutMs) { block() }?.let { return it }
+        val left = onTimeout is FailureReason.StepTimedOut && driver.root() == null
+        throw AutomationException(if (left) FailureReason.LeftHomeUp else onTimeout)
+    }
 
     companion object {
         const val STEP_TIMEOUT_MS = 4_000L

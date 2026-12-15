@@ -1,9 +1,11 @@
 package io.github.jtayobong.homedown.ui
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
@@ -16,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import dev.oneuiproject.oneui.widget.CardItemView
+import io.github.jtayobong.homedown.HomeDownApp
 import io.github.jtayobong.homedown.R
 import io.github.jtayobong.homedown.automation.AutomationState
 import io.github.jtayobong.homedown.automation.OneUiTargets
@@ -35,8 +38,18 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
     private val viewModel: SetupViewModel by viewModels { SetupViewModel.Factory }
     private val presetsViewModel: PresetsViewModel by viewModels { PresetsViewModel.Factory }
+    private val transferViewModel: TransferViewModel by viewModels { TransferViewModel.Factory }
     private lateinit var binding: ActivityMainBinding
     private var dialog: AlertDialog? = null
+
+    private val exportFile = registerForActivityResult(ActivityResultContracts.CreateDocument("text/xml")) { uri ->
+        val files = (application as HomeDownApp).container.presetFiles
+        if (uri != null) transferViewModel.export { files.write(uri, it) }
+    }
+    private val importFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val files = (application as HomeDownApp).container.presetFiles
+        if (uri != null) transferViewModel.import { files.read(uri) }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +58,8 @@ class MainActivity : AppCompatActivity() {
 
         binding.rowAccess.setOnClickListener { openSetup() }
         binding.rowAccessibilitySettings.setOnClickListener { openAccessibilitySettings() }
+        binding.rowImport.setOnClickListener { pickImport() }
+        binding.rowExport.setOnClickListener { pickExport(id = null, getString(R.string.export_file_name)) }
         binding.runOk.setOnClickListener { presetsViewModel.dismissResult() }
         binding.runStop.setOnClickListener { presetsViewModel.stopRun() }
         lifecycleScope.launch {
@@ -52,6 +67,7 @@ class MainActivity : AppCompatActivity() {
                 launch { viewModel.status.collect(::show) }
                 launch { presetsViewModel.presets.collect(::showPresets) }
                 launch { presetsViewModel.run.collect(::showRun) }
+                launch { transferViewModel.result.collect { if (it != null) showTransfer(it) } }
                 launch { presetsViewModel.storageFailed.collect { if (it) showStorageFailure() } }
             }
         }
@@ -96,10 +112,36 @@ class MainActivity : AppCompatActivity() {
         presetsViewModel.storageFailureShown()
     }
 
+    private fun pickExport(id: String?, name: String) {
+        transferViewModel.prepareExport(id)
+        pick { exportFile.launch("$name.xml") }
+    }
+
+    // Some apps hand out XML files without saying that they are XML.
+    private fun pickImport() =
+        pick { importFile.launch(arrayOf("text/xml", "application/xml", "application/octet-stream")) }
+
+    private fun pick(open: () -> Unit) = try {
+        open()
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(this, R.string.error_screen_not_found, Toast.LENGTH_LONG).show()
+    }
+
+    private fun showTransfer(result: TransferResult) {
+        transferViewModel.resultShown()
+        val message = result.toMessage(resources)
+        if (result is TransferResult.Exported) {
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        } else {
+            show(AlertDialog.Builder(this).setMessage(message).setPositiveButton(R.string.ok, null))
+        }
+    }
+
     /** A row in the list. [id] is null for presets that ship with the app. */
     private class PresetRow(val name: String, val tuning: Tuning, val id: String?)
 
     private fun showPresets(saved: List<Preset>) {
+        binding.rowExport.isVisible = saved.isNotEmpty()
         val rows = BuiltInPreset.entries.map { PresetRow(getString(it.nameRes), it.tuning, id = null) } +
             saved.map { PresetRow(it.name, it.tuning, it.id) }
         val (homeGesture, appOpen) = rows.partition { it.tuning.kind == TuningKind.HOME_GESTURE }
@@ -143,6 +185,7 @@ class MainActivity : AppCompatActivity() {
             }
             // Home Up's styles have no values to change.
             if (row.tuning !is HomeGestureTuning.Style) add(Action(R.string.make_copy) { copy(row) })
+            if (row.id != null) add(Action(R.string.export) { pickExport(row.id, row.name) })
             if (row.id != null) add(Action(R.string.delete) { confirmDelete(row.id, row.name) })
         }
         show(

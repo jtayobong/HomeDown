@@ -6,11 +6,13 @@ import android.view.accessibility.AccessibilityEvent
 import io.github.jtayobong.homedown.HomeDownApp
 import io.github.jtayobong.homedown.automation.AutomationController
 import io.github.jtayobong.homedown.automation.AutomationState
+import io.github.jtayobong.homedown.ui.toMessage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -27,10 +29,8 @@ class HomeDownAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         disconnect()
-        val driver = AccessibilityHomeUpDriver(this).also { this.driver = it }
-        val touchWatcher = TouchWatcher(this) {
-            if (!driver.isTouching) controller.stop()
-        }
+        val overlay = ApplyOverlay(this) { controller.stop() }
+        val driver = AccessibilityHomeUpDriver(this, overlay).also { this.driver = it }
         controller.attach(driver)
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Main).also { scope ->
             scope.launch {
@@ -38,9 +38,16 @@ class HomeDownAccessibilityService : AccessibilityService() {
                     controller.state
                         .map { it is AutomationState.Running }
                         .distinctUntilChanged()
-                        .collect { running -> if (running) touchWatcher.start() else touchWatcher.stop() }
+                        .collect { running ->
+                            if (running) overlay.show() else overlay.hide()
+                        }
                 } finally {
-                    touchWatcher.stop()
+                    overlay.hide()
+                }
+            }
+            scope.launch {
+                controller.state.filterIsInstance<AutomationState.Running>().collect { state ->
+                    state.toMessage(this@HomeDownAccessibilityService, controller.presetName)?.let(overlay::update)
                 }
             }
         }

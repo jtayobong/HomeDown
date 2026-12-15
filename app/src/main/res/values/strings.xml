@@ -11,7 +11,7 @@
 
     <!-- Shown in the phone's Accessibility settings. -->
     <string name="accessibility_service_summary">Applies your animation presets in Home Up</string>
-    <string name="accessibility_service_description">When you apply a preset, HomeDown opens Samsung\'s Home Up app and sets the Home gesture and App open animation options for you by reading its screens, tapping and dragging.\n\nIt only reads Home Up, only works while a preset is being applied, and stops if you touch the screen. HomeDown has no internet access, so nothing leaves your phone.</string>
+    <string name="accessibility_service_description">When you apply a preset, HomeDown opens Samsung\'s Home Up app and sets the Home gesture and App open animation options for you by reading its screens, tapping and dragging.\n\nIt only reads Home Up, and only works while a preset is being applied. Meanwhile it blocks touches and shows a Cancel button. HomeDown has no internet access, so nothing leaves your phone.</string>
 
     <!-- Main screen -->
     <string name="status_off_title">Finish setting up</string>
@@ -36,7 +36,7 @@
     <!-- Setup screen -->
     <string name="setup_title">Accessibility service</string>
     <string name="disclosure_does_title">What it does</string>
-    <string name="disclosure_does_body">When you apply a preset, HomeDown opens Home Up and goes to Gesture settings. There it changes Home gesture animation tuning or App open animation tuning for you, by reading those screens, tapping and dragging.\n\nTouch the screen at any time to stop it.</string>
+    <string name="disclosure_does_body">When you apply a preset, HomeDown opens Home Up and goes to Gesture settings. There it changes Home gesture animation tuning or App open animation tuning for you, by reading those screens, tapping and dragging.\n\nTouches are blocked while it works. To stop, tap Cancel at the top of the screen.</string>
     <string name="disclosure_why_title">Why it\'s needed</string>
     <string name="disclosure_why_body">Home Up has no other way for an app to change these settings. Android only lets an app operate another app through an accessibility service.</string>
     <string name="disclosure_limits_title">Its limits</string>
@@ -70,13 +70,42 @@
     <string name="stop">Stop</string>
     <string name="storage_failed">Couldn\'t read or change your saved presets.</string>
 
+    <!-- Import and export -->
+    <string name="import_title">Import presets</string>
+    <string name="import_summary">Add presets from an XML file</string>
+    <string name="export_title">Export presets</string>
+    <string name="export_summary">Save all your presets to an XML file</string>
+    <string name="export">Export</string>
+    <string name="export_file_name">HomeDown presets</string>
+    <string name="export_failed">Couldn\'t save the file. Try another location.</string>
+    <string name="import_failed">Couldn\'t import the file.</string>
+    <string name="import_not_presets">This isn\'t a HomeDown preset file.</string>
+    <string name="import_newer">This file was made by a newer version of HomeDown. Update the app, then try again.</string>
+    <string name="import_empty">This file has no presets in it.</string>
+    <plurals name="exported">
+        <item quantity="one">%d preset exported</item>
+        <item quantity="other">%d presets exported</item>
+    </plurals>
+    <plurals name="imported">
+        <item quantity="one">%d preset added.</item>
+        <item quantity="other">%d presets added.</item>
+    </plurals>
+    <plurals name="import_already_saved">
+        <item quantity="one">%d was skipped because you already have it.</item>
+        <item quantity="other">%d were skipped because you already have them.</item>
+    </plurals>
+    <plurals name="import_unreadable">
+        <item quantity="one">%d was skipped because its values aren\'t valid.</item>
+        <item quantity="other">%d were skipped because their values aren\'t valid.</item>
+    </plurals>
+
     <!-- Applying a preset -->
     <string name="apply_title">Apply \"%1$s\"?</string>
-    <string name="apply_message">HomeDown will open Home Up and change its settings for you. This usually takes less than 30 seconds.\n\nDon\'t touch the screen until you\'re back in HomeDown. Touching it stops the process.</string>
+    <string name="apply_message">HomeDown will open Home Up and change its settings for you. This usually takes less than 30 seconds.\n\nTouches are blocked meanwhile. To stop, tap Cancel at the top of the screen.</string>
     <string name="apply_vibration">Turning on Home gesture tuning makes Home Up turn off Home gesture vibration.</string>
     <string name="run_running_title">Applying \"%1$s\"</string>
-    <string name="run_running_message">Opening Home Up. Don\'t touch the screen.</string>
-    <string name="run_running_progress">Values set: %1$d of %2$d. Don\'t touch the screen.</string>
+    <string name="run_running_message">Opening Home Up</string>
+    <string name="run_running_progress">Values set: %1$d of %2$d</string>
     <string name="run_done_title">\"%1$s\" applied</string>
     <string name="run_done_message">Home Up now uses this preset.</string>
     <string name="run_done_vibration">Home Up now uses this preset.\n\nHome Up also turned off Home gesture vibration, as it does whenever Home gesture tuning is turned on. You can find it in Home Up\'s Gesture settings.</string>
@@ -88,9 +117,10 @@
     <string name="fail_home_up_did_not_open">Home Up didn\'t open in time. Try again.</string>
     <string name="fail_home_up_off">Home Up is turned off. Open Home Up, turn it on at the top of the screen, then try again.</string>
     <string name="fail_gestures_off">Gesture settings are turned off in Home Up. Open Home Up, turn on Gesture settings, then try again.</string>
+    <string name="fail_left">Home Up was closed, or another app came in front of it.</string>
     <string name="fail_home_up_unexpected">Home Up didn\'t respond as expected. Try again. If it keeps happening, an update may have changed Home Up\'s screens.</string>
     <string name="fail_too_slow">Applying the preset took too long.</string>
-    <string name="fail_interrupted">It was stopped, or the screen was touched.</string>
+    <string name="fail_interrupted">It was cancelled before it finished.</string>
     <string name="fail_unknown">Something went wrong. Try again.</string>
 
     <!-- Editor. Section and slider names follow Home Up's own. -->
