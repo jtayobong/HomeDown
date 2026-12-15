@@ -4,11 +4,13 @@
 **HomeDown** is an Android utility app for Samsung devices running **One UI 8+ (Android 16 / API 36+)**. It uses an Android `AccessibilityService` to automate Samsung's **Home Up** Good Lock module (`com.samsung.android.app.homestar`) and apply saved presets for **Home gesture animation tuning** and **App open animation tuning**.
 
 ## Tech Stack & Environment
-- **Language:** Kotlcin (100%)
+- **Language:** Kotlin (100%) via AGP 9's built-in Kotlin support — do **not** apply the `org.jetbrains.kotlin.android` plugin in a module (the root build declares it `apply false` only to pin Kotlin 2.4.10, required by `oneui-design`)
+- **Package / applicationId:** `io.github.jtayobong.homedown` (debug builds: `io.github.jtayobong.homedown.debug`)
 - **UI Framework:** Native Samsung One UI look & feel via **SESL8** (Samsung Extended Support Library) + `io.github.tribalfs:oneui-design` (`@style/OneUITheme` with `meta_998_sesl_app` dynamic palette), ViewBinding, and SESL Preferences/Widgets (`ToolbarLayout`, `SeslSeekBar`, `SeslRecyclerView`)
 - **Architecture & Async:** MVVM with Kotlin Coroutines, `StateFlow`, and lightweight manual dependency injection (`AppContainer`)
 - **Optional Privilege Helper:** **Shizuku** (`dev.rikka.shizuku`) to grant `WRITE_SECURE_SETTINGS` and toggle `HomeDownAccessibilityService` in one tap without manual Settings navigation
-- **Target / Min SDK:** `minSdk = 36` (Android 16 / One UI 8), `targetSdk = 36`
+- **Target / Min SDK:** `minSdk = 36` (Android 16 / One UI 8), `targetSdk = 36`, `compileSdk = 37.1` (required by SESL8; raise `targetSdk` only once a One UI 9 device is available to test on; the `OldTargetApi` lint warning is expected)
+- **SESL dependencies:** hosted on GitHub Packages; builds need `gpr.user` / `gpr.key` (token with `read:packages`) in `~/.gradle/gradle.properties`, or `GITHUB_ACTOR` / `GITHUB_TOKEN` in CI. Never commit credentials. See `DECISIONS.md` for the rationale behind these choices.
 - **Build & Distribution:** Gradle with Kotlin DSL (`build.gradle.kts`), Version Catalog (`libs.versions.toml`), distributed via **GitHub Releases** (unsigned debug builds locally; release APKs signed automatically in CI via GitHub Actions repository secrets so updates preserve signature continuity)
 
 ## Build, Test & ADB Commands
@@ -22,11 +24,13 @@
 # Run Android lint checks
 ./gradlew lintDebug
 
-# Enable AccessibilityService via ADB during local testing (append to existing services)
-adb shell settings put secure enabled_accessibility_services com.homedown/.service.HomeDownAccessibilityService
+# Enable AccessibilityService via ADB during local testing (debug build).
+# WARNING: this overwrites the list; read it first with `settings get secure enabled_accessibility_services`
+# and append with ':' if other services are enabled.
+adb shell settings put secure enabled_accessibility_services io.github.jtayobong.homedown.debug/io.github.jtayobong.homedown.service.HomeDownAccessibilityService
 
-# Grant WRITE_SECURE_SETTINGS via ADB to test the Shizuku auto-enable path
-adb shell pm grant com.homedown android.permission.WRITE_SECURE_SETTINGS
+# Grant WRITE_SECURE_SETTINGS via ADB to test the Shizuku auto-enable path (debug build)
+adb shell pm grant io.github.jtayobong.homedown.debug android.permission.WRITE_SECURE_SETTINGS
 
 # Launch Samsung Home Up directly via ADB
 adb shell monkey -p com.samsung.android.app.homestar -c android.intent.category.LAUNCHER 1
@@ -54,7 +58,7 @@ adb shell uiautomator dump /sdcard/window_dump.xml && adb pull /sdcard/window_du
 ## Privacy & Security Constraints
 - **Zero Network & Zero Data Exfiltration:** Do not declare `android.permission.INTERNET`. HomeDown operates 100% offline. Never log, persist, or transmit `AccessibilityNodeInfo` text, view hierarchies, or window contents in release builds.
 - **Transparent In-App Disclosure:** Display a clear in-app explanation of *what* Home Up screens HomeDown automates and *why* `AccessibilityService` is required before prompting the user to enable the service.
-- **Safe `ENABLED_ACCESSIBILITY_SERVICES` Mutation:** When enabling the service via Shizuku / `WRITE_SECURE_SETTINGS`, always read the existing colon-separated `enabled_accessibility_services` value and append `com.homedown/.service.HomeDownAccessibilityService`—never overwrite other user-enabled accessibility services.
+- **Safe `ENABLED_ACCESSIBILITY_SERVICES` Mutation:** When enabling the service via Shizuku / `WRITE_SECURE_SETTINGS`, always read the existing colon-separated `enabled_accessibility_services` value and append HomeDown's own component—never overwrite other user-enabled accessibility services. Build the component string at runtime with `ComponentName(context, HomeDownAccessibilityService::class.java).flattenToString()`; never hard-code it (the debug `applicationIdSuffix` changes the package).
 
 ## Git & GitHub Workflow
 - **Feature Branching Convention:** Never implement new features directly on `main`. Before starting any new feature or enhancement, create and switch to a new branch using the naming convention `dev-<new-feature-name>` in lowercase kebab-case (e.g., `git checkout -b dev-shizuku-auto-enable`, `git checkout -b dev-preset-editor`).

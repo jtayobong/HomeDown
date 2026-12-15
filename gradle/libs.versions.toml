@@ -1,20 +1,37 @@
 [versions]
 agp = "9.5.3"
-coreKtx = "1.10.1"
+# Kotlin version used by AGP's built-in Kotlin. Must be >= the version oneui-design was built with (2.4).
+kotlin = "2.4.10"
 junit = "4.13.2"
 junitVersion = "1.1.5"
 espressoCore = "3.5.1"
-appcompat = "1.6.1"
-material = "1.10.0"
+
+# SESL8 (One UI 8) — tribalfs forks of AndroidX / Material, hosted on GitHub Packages.
+# Scheme: <jetpack version>+<sesl version>-sesl8+<rev>. Bump together; never mix sesl generations.
+seslCore = "1.19.0+1.0.7-sesl8+rev1"
+seslCoreKtx = "1.19.0+1.0.0-sesl8+rev1"
+seslAppcompat = "1.8.0+1.0.21-sesl8+rev3"
+seslRecyclerview = "1.4.0+1.0.12-sesl8+rev3"
+seslPreference = "1.2.1+1.0.0-sesl8+rev1"
+seslMaterial = "1.12.0+1.0.32-sesl8+rev3"
+oneuiDesign = "0.9.20+oneui8"
 
 [libraries]
-androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
-androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+
+sesl-core = { group = "sesl.androidx.core", name = "core", version.ref = "seslCore" }
+sesl-core-ktx = { group = "sesl.androidx.core", name = "core-ktx", version.ref = "seslCoreKtx" }
+sesl-appcompat = { group = "sesl.androidx.appcompat", name = "appcompat", version.ref = "seslAppcompat" }
+sesl-recyclerview = { group = "sesl.androidx.recyclerview", name = "recyclerview", version.ref = "seslRecyclerview" }
+sesl-preference = { group = "sesl.androidx.preference", name = "preference", version.ref = "seslPreference" }
+sesl-material = { group = "sesl.com.google.android.material", name = "material", version.ref = "seslMaterial" }
+oneui-design = { group = "io.github.tribalfs", name = "oneui-design", version.ref = "oneuiDesign" }
+
+[bundles]
+sesl = ["sesl-core", "sesl-core-ktx", "sesl-appcompat", "sesl-recyclerview", "sesl-preference", "sesl-material", "oneui-design"]
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

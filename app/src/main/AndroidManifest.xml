@@ -10,6 +10,13 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.HomeDown" />
+        android:theme="@style/Theme.HomeDown">
+
+        <!-- Apply the device's One UI color palette (see res/xml/meta_998_sesl_app.xml). -->
+        <meta-data
+            android:name="theming-meta"
+            android:value="meta_998_sesl_app" />
+
+    </application>
 
 </manifest>
