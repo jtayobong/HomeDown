@@ -104,10 +104,10 @@ its own Tips text, and matched the test phone in every case.
   (x, y) sits at `left + x * width`, `bottom - y * height` of the view's bounds. Always read the
   bounds: the view is 53 px lower on the wallpaper and home screens.
 - Tested once, on App open `window_position`: an 800 ms `adb shell input swipe` moved point 1 from
-  (0.2, 0.94) to (0.3, 0.8) and back, landing exactly both times. The grid is 840 px wide on this
+  (0.2, 0.94) to (0.3, 0.8) and back, landing exactly both times. Service drags were exact too (below). The grid is 840 px wide on this
   phone, so 0.01 is 8.4 px.
-- **Overlapping points:** in App open `window_alpha` both points default to (0, 1). Which one a drag
-  picks up is untested.
+- **Overlapping points:** in App open `window_alpha` both points default to (0, 1). A drag there picks
+  up point 1. To move only point 2, move point 1 out of the way first, then put it back.
 
 ## Rules for automation
 
@@ -115,17 +115,52 @@ its own Tips text, and matched the test phone in every case.
 2. **Don't wait for the UI to go idle.** The detailed screens loop a preview animation forever, so
    `uiautomator dump` fails there with "could not get idle state".
 3. **Scrolling isn't needed to find sliders.** The full tree, including off-screen sliders, is
-   readable from the root. `ACTION_CLICK` also works on off-screen interpolator rows. Whether
-   `ACTION_SET_PROGRESS` works off-screen is untested.
+   readable from the root. `ACTION_CLICK` and `ACTION_SET_PROGRESS` also work off-screen, but saving
+   a slider needs it on screen (see below).
 4. **Home gesture vibration is a side effect.** Turning Home gesture tuning on and off again left
    Home gesture vibration (4th preference row) off, both times it was tried. It has to be turned
    back on separately.
 5. **Two controls need gestures:** `speedometerView` and `cubic_bezier_control_view`.
 
+## What works from an accessibility service
+
+Tested 2026-12-15 with a throwaway service on the same phone, on App open's Advanced tuning screen.
+
+**Service setup**
+- `flagIncludeNotImportantViews` is required. Without it the section containers are missing from the
+  tree, so repeated IDs such as `seek_bar` can't be told apart.
+- Call `clearCache()` before re-reading values. Cached nodes returned old values after a change.
+- To toggle a feature, click `sesl_switchbar_container`. `sesl_switchbar_switch` rejects clicks.
+
+**Sliders: a direct set isn't saved.** `ACTION_SET_PROGRESS` moves the slider and its label, but the
+old value is back after leaving the screen. A touch on the slider does save it. What worked:
+1. `ACTION_SET_PROGRESS` to the target.
+2. `ACTION_SHOW_ON_SCREEN` if it isn't visible.
+3. Tap the slider (60 ms `dispatchGesture`) at the target's position.
+4. Re-read the value, and correct it if the tap landed on a neighbour.
+
+- Each slider needs its own tap. Tapping one doesn't save the others.
+- The tap sets the value from its x position, so it must be accurate. All readings on 0–200 sliders fit
+  `x = left + 28 + fraction * (width - 70)` px on this phone, where fraction is the target's place in
+  the slider's range. The drawn handle is slightly offset from this. Other screens will need their own
+  offsets, so don't rely on these numbers without step 4.
+- Stiffness sliders have 850 steps over about 810 px, so some values probably can't be hit exactly.
+  Not tested.
+
+**Curves: drags work and are saved.** 200 ms and 400 ms drags landed exactly for both points, and a
+changed curve was still there after reopening its screen.
+
+**Timing:** opening a detailed or curve screen takes about 1.6 s, going back 0.1 s, a drag 0.35 s and a
+slider tap 0.25 s. Estimated from these, not measured end to end: 25 to 30 s to apply every value of
+one feature. A curve can only be read on its own screen, so an unchanged one still costs about 2 s.
+
+**Unexplained:** one multi-step test run finished its drags but never returned its result. It worked when
+repeated.
+
 ## Still to test
 
-- Setting values: `ACTION_SET_PROGRESS`, on- and off-screen, and whether values save immediately.
+- Home gesture tuning from the service, including stiffness sliders and the Simple slider.
+- Clicking the rows in `recycler_view` by position from the service.
+- A full preset, timed end to end.
 - Dragging the speed dial.
-- Curves: dragging from an accessibility service (`dispatchGesture`), point 2, overlapping points,
-  and whether a changed curve is still saved after leaving the screen.
 - One UI 8, and other locales (the numbers read from text may be formatted differently).
