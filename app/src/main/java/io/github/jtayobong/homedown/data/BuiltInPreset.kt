@@ -203,6 +203,54 @@ enum class BuiltInPreset(@param:StringRes val nameRes: Int, val tuning: Tuning) 
             ),
         ),
     ),
+    HUAWEI_HOME_GESTURE(
+        R.string.preset_huawei,
+        HomeGestureTuning.Advanced(
+            sliders = mapOf(
+                HomeGestureSlider.ICON_MOVE_DAMPING_X to 83,
+                HomeGestureSlider.ICON_MOVE_DAMPING_Y to 83,
+                HomeGestureSlider.ICON_MOVE_STIFFNESS_X to 158,
+                HomeGestureSlider.ICON_MOVE_STIFFNESS_Y to 158,
+                HomeGestureSlider.ICON_MOVE_FRICTION to 50,
+                HomeGestureSlider.ICON_SCALE_DAMPING to 83,
+                HomeGestureSlider.ICON_SCALE_STIFFNESS to 158,
+                HomeGestureSlider.ICON_TRACKING_POSITION to 50,
+                HomeGestureSlider.WALLPAPER_SCALE to 110,
+                HomeGestureSlider.WALLPAPER_DURATION to 65,
+                HomeGestureSlider.HOME_DURATION to 57,
+            ),
+            homeMotion = HomeMotion.Scale(88),
+            curves = mapOf(
+                HomeGestureCurve.ICON_SCALE to CubicBezier(0, 0, 90, 100),
+                HomeGestureCurve.WINDOW_ALPHA to CubicBezier(100, 0, 82, 100),
+                HomeGestureCurve.WALLPAPER to CubicBezier(21, 0, 5, 100),
+                HomeGestureCurve.HOME to CubicBezier(40, 60, 5, 100),
+            ),
+        ),
+    ),
+    HUAWEI_APP_OPEN(
+        R.string.preset_huawei,
+        AppOpenTuning.Advanced(
+            sliders = mapOf(
+                AppOpenSlider.WINDOW_POSITION_DURATION to 43,
+                AppOpenSlider.WINDOW_ALPHA_DURATION to 16,
+                AppOpenSlider.ICON_ALPHA_START to 2,
+                AppOpenSlider.ICON_ALPHA_END to 15,
+                AppOpenSlider.WALLPAPER_SCALE to 110,
+                AppOpenSlider.WALLPAPER_DURATION to 45,
+                AppOpenSlider.HOME_DURATION to 43,
+            ),
+            homeMotion = HomeMotion.Scale(88),
+            curves = mapOf(
+                AppOpenCurve.WINDOW_POSITION to CubicBezier(20, 25, 5, 100),
+                AppOpenCurve.WINDOW_ALPHA to CubicBezier(25, 45, 10, 100),
+                AppOpenCurve.ICON_ALPHA to CubicBezier(0, 80, 0, 100),
+                AppOpenCurve.CORNER_RADIUS to CubicBezier(20, 25, 5, 100),
+                AppOpenCurve.WALLPAPER to CubicBezier(21, 0, 40, 100),
+                AppOpenCurve.HOME to CubicBezier(20, 25, 5, 100),
+            ),
+        ),
+    ),
     SNAPPY_HOME_GESTURE(
         R.string.preset_snappy,
         HomeGestureTuning.Advanced(

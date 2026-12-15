@@ -19,8 +19,8 @@ in one go, usually in less than 30 seconds.
 
 - **Home gesture animation tuning:** Simple tuning and Advanced tuning.
 - **App open animation tuning:** Advanced tuning.
-- Start from a built-in preset: **Pixel Android 17**, **ColorOS 16 hybrid**, **HyperOS** or **Snappy**. You can
-  edit them and reset them to the original.
+- Start from a built-in preset: **Pixel Android 17**, **ColorOS 16 hybrid**, **HyperOS**, **Huawei** or **Snappy**.
+  You can edit them and reset them to the original.
 - Go back to One UI's defaults with **Stock**.
 - Create and edit your own presets, including the interpolator curves.
 - Export presets to an XML file and import ones that others share.
