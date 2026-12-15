@@ -11,7 +11,7 @@
 
     <!-- Shown in the phone's Accessibility settings. -->
     <string name="accessibility_service_summary">Applies your animation presets in Home Up</string>
-    <string name="accessibility_service_description">When you apply a preset, HomeDown opens Samsung\'s Home Up app and sets the Home gesture and App open animation options for you by reading its screens, tapping and dragging.\n\nIt can only read Home Up, only works while a preset is being applied, and stops if you touch the screen. HomeDown has no internet access, so nothing leaves your phone.</string>
+    <string name="accessibility_service_description">When you apply a preset, HomeDown opens Samsung\'s Home Up app and sets the Home gesture and App open animation options for you by reading its screens, tapping and dragging.\n\nIt only reads Home Up, only works while a preset is being applied, and stops if you touch the screen. HomeDown has no internet access, so nothing leaves your phone.</string>
 
     <!-- Main screen -->
     <string name="status_ready_title">Ready</string>
@@ -41,13 +41,13 @@
     <string name="disclosure_does_body">When you apply a preset, HomeDown opens Home Up and goes to Gesture settings. There it changes Home gesture animation tuning or App open animation tuning for you, by reading those screens, tapping and dragging.\n\nTouch the screen at any time to stop it.</string>
     <string name="disclosure_why_title">Why it\'s needed</string>
     <string name="disclosure_why_body">Home Up has no other way for an app to change these settings. Android only lets an app operate another app through an accessibility service.</string>
-    <string name="disclosure_limits_title">What it can\'t do</string>
-    <string name="disclosure_limits_body">• It can only read Home Up, not your other apps.\n• It does nothing until you apply a preset.\n• HomeDown has no internet access, and it doesn\'t save or share what it reads.</string>
+    <string name="disclosure_limits_title">Its limits</string>
+    <string name="disclosure_limits_body">• It only reads Home Up, and ignores your other apps.\n• It does nothing until you apply a preset.\n• HomeDown has no internet access, and it doesn\'t save or share what it reads.\n\nAndroid will warn you that the service can read everything on the screen. It shows this warning because Android has no permission for just one app.</string>
     <string name="setup_continue">Continue</string>
     <string name="step_enable_title">Turn on the service</string>
-    <string name="step_enable_body">In Accessibility settings, tap Installed apps, then HomeDown, and turn it on. Then come back here.</string>
+    <string name="step_enable_body">In Accessibility settings, tap Installed apps, then HomeDown, turn it on and tap Allow. Then come back here.</string>
     <string name="step_restricted_title">If Android blocks it</string>
-    <string name="step_restricted_body">Android may show a \"Restricted setting\" message, because HomeDown wasn\'t installed from an app store. To allow it:\n\n1. Close the message and open HomeDown\'s app info.\n2. Tap ⋮ in the top corner, then Allow restricted settings.\n3. Come back here and turn on the service again.\n\nThe ⋮ option only appears after Android has shown the message.</string>
+    <string name="step_restricted_body">HomeDown may look greyed out, and tapping it may show \"App was denied access\". Android does this to apps that weren\'t installed from an app store. To allow it:\n\n1. Tap HomeDown in Accessibility settings once, then close the message.\n2. Open HomeDown\'s app info below.\n3. Tap ⋮ in the top corner, then Allow restricted settings, and confirm it\'s you.\n4. Come back here and turn on the service again.\n\nThe ⋮ button only appears after step 1.</string>
     <string name="open_accessibility_settings">Open Accessibility settings</string>
     <string name="open_app_info">Open app info</string>
     <string name="error_screen_not_found">Couldn\'t open that screen on this phone.</string>

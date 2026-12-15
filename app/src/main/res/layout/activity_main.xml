@@ -39,6 +39,7 @@
                     android:id="@+id/row_access"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    app:showTopDivider="false"
                     app:summary="@string/row_access_summary"
                     app:title="@string/row_access_title" />
                 <dev.oneuiproject.oneui.widget.CardItemView
