@@ -36,7 +36,7 @@
     <!-- Setup screen -->
     <string name="setup_title">Accessibility service</string>
     <string name="disclosure_does_title">What it does</string>
-    <string name="disclosure_does_body">When you apply a preset, HomeDown opens Home Up and goes to Gesture settings. There it changes Home gesture animation tuning or App open animation tuning for you, by reading those screens, tapping and dragging.\n\nTouch the screen at any time to stop it.</string>
+    <string name="disclosure_does_body">When you apply a preset, HomeDown opens Home Up and goes to Gesture settings. There it changes Home gesture animation tuning or App open animation tuning for you, by reading those screens, tapping and dragging.\n\nTouches are blocked while it works. To stop, tap Cancel at the top of the screen.</string>
     <string name="disclosure_why_title">Why it\'s needed</string>
     <string name="disclosure_why_body">Home Up has no other way for an app to change these settings. Android only lets an app operate another app through an accessibility service.</string>
     <string name="disclosure_limits_title">Its limits</string>
